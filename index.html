@@ -509,7 +509,7 @@
                     <div class="p-8 bg-white/80">
                         <span class="text-sm font-medium text-brand-600 uppercase tracking-widest mb-2 block">องค์ประกอบที่ 1</span>
                         <h3 class="text-3xl font-semibold text-slate-800 mb-2 group-hover:text-brand-600 transition-colors">ด้านวิชาชีพ</h3>
-                        <p class="text-slate-600 text-lg line-clamp-2">วินัย คุณธรรม จริยธรรม จรรยาบรรณวิชาชีพ และการดำรงชีวิตตามหลักปรัชญาของเศรษฐกิจพอเพียง</p>
+                        <p id="comp1-desc" class="text-slate-600 text-lg line-clamp-3">การจัดการเรียนรู้ การส่งเสริมและสนับสนุนการจัดการเรียนรู้</p>
                     </div>
                 </button>
                 
@@ -521,7 +521,7 @@
                     <div class="p-8 bg-white/80">
                         <span class="text-sm font-medium text-amber-500 uppercase tracking-widest mb-2 block">องค์ประกอบที่ 2</span>
                         <h3 class="text-3xl font-semibold text-slate-800 mb-2 group-hover:text-amber-500 transition-colors">ด้านคุณลักษณะส่วนบุคคล</h3>
-                        <p class="text-slate-600 text-lg line-clamp-2">การจัดการเรียนการสอน การบริหารจัดการชั้นเรียน และการพัฒนาตนเองและวิชาชีพ</p>
+                        <p class="text-slate-600 text-lg line-clamp-2">วินัย คุณธรรม จริยธรรม จรรยาบรรณวิชาชีพ และการดำรงชีวิตตามหลักปรัชญาของเศรษฐกิจพอเพียง</p>
                     </div>
                 </button>
             </div>
@@ -2021,6 +2021,12 @@ window.loginAdmin = async function() {
 
 
         window.renderAllPages = function() {
+            // คำอธิบายการ์ดองค์ประกอบ 1 = รายชื่อด้านจากข้อมูลจริง
+            try {
+                const secs = [...new Set((db.evals_1 || []).map(x => x['หัวข้อ']).filter(Boolean))];
+                const el = document.getElementById('comp1-desc');
+                if (el && secs.length) el.textContent = `${secs.length} ด้าน: ` + secs.map(t => t.replace(/^\d+\.\s*/, '')).join(' / ');
+            } catch (e) { console.warn(e); }
             ['home-name','prof-name'].forEach(id => { if(document.getElementById(id)) document.getElementById(id).innerText = db.settings.Name || 'นายจิตรภาณุ ศรีหวัง (เก่ง)';});
             if(document.getElementById('prof-dob')) document.getElementById('prof-dob').innerText = db.settings.Dob || '30 กรกฎาคม 2543';
             if(document.getElementById('prof-age')) document.getElementById('prof-age').innerText = db.settings.Age || '25 ปี';
