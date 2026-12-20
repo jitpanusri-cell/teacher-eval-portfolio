@@ -283,14 +283,7 @@
         @keyframes fadeSoft { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
         .bg-blobs { background: #f8fafc !important; }
         .blob { display: none !important; }
-        .bg-aurora { position:absolute; inset:-20%; filter: blur(70px); opacity:.9; }
-        .bg-aurora i { position:absolute; border-radius:50%; will-change:transform; animation: auroraMove 22s ease-in-out infinite alternate; }
-        .bg-aurora i:nth-child(1) { width:55vw; height:55vw; left:5%; top:0%; background: radial-gradient(circle, rgba(52,211,153,.22), transparent 65%); }
-        .bg-aurora i:nth-child(2) { width:50vw; height:50vw; right:0%; top:20%; background: radial-gradient(circle, rgba(56,189,248,.18), transparent 65%); animation-duration:28s; animation-delay:-8s; }
-        .bg-aurora i:nth-child(3) { width:45vw; height:45vw; left:30%; bottom:0%; background: radial-gradient(circle, rgba(167,139,250,.14), transparent 65%); animation-duration:34s; animation-delay:-15s; }
-        @keyframes auroraMove { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(6vw,4vh) scale(1.12); } 100% { transform: translate(-5vw,-3vh) scale(.95); } }
-        .bg-grid { position:absolute; inset:0; background-image: radial-gradient(rgba(15,23,42,.09) 1px, transparent 1px); background-size: 24px 24px;
-            -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 30%, transparent 85%); mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 30%, transparent 85%); }
+        #bg-lines { position:absolute; inset:0; width:100%; height:100%; }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
         @media (max-width: 640px) {
             .page-nav { display: grid !important; grid-template-columns: 1fr 1fr; gap: .6rem !important; }
@@ -326,8 +319,7 @@
         <div class="blob blob-1"></div>
         <div class="blob blob-2"></div>
         <div class="blob blob-3"></div>
-        <div class="bg-aurora"><i></i><i></i><i></i></div>
-        <div class="bg-grid"></div>
+        <canvas id="bg-lines"></canvas>
     </div>
     <div class="emoji-bg-container">
         <div class="floating-emoji em-1">📚</div>
@@ -690,7 +682,7 @@
                 <div class="flex justify-between items-end mb-4 px-4 relative h-12 flex-shrink-0">
                     <div class="relative w-full h-full overflow-hidden">
                         <h2 id="main-title-text-2" class="text-3xl md:text-4xl font-semibold text-slate-800 absolute bottom-0 left-0 transition-all duration-500 ease-in-out transform translate-y-0 opacity-100 w-[80%]">
-                            องค์ประกอบที่ 2 <span class="text-amber-500 font-normal">ด้านคุณลักษณะส่วนบุคคล</span>
+                            <span class="comp2-num">องค์ประกอบที่ 2</span> <span class="text-amber-500 font-normal">ด้านคุณลักษณะส่วนบุคคล</span>
                         </h2>
                         <h2 id="dynamic-title-text-2" class="text-xl md:text-3xl font-bold text-amber-600 absolute bottom-0 left-0 transition-all duration-500 ease-in-out transform translate-y-6 opacity-0 truncate w-[80%] pointer-events-none">
                         </h2>
@@ -793,8 +785,8 @@
                                 <button onclick="goToPage(5)" class="px-6 py-3 bg-white border border-slate-200 text-slate-600 rounded-full font-medium hover:bg-slate-50 hover:text-brand-600 transition-all shadow-sm flex items-center text-lg">
                                     <i class="fas fa-arrow-left mr-2"></i> ย้อนกลับ
                                 </button>
-                                <button onclick="goToPage(7)" class="px-6 py-3 bg-brand-500 text-white rounded-full font-medium hover:bg-brand-600 transition-all shadow-md hover:shadow-lg flex items-center text-lg">
-                                    หน้าถัดไป (ผลงานที่โดดเด่น) <i class="fas fa-arrow-right ml-2"></i>
+                                <button onclick="goToPage(6)" class="px-6 py-3 bg-brand-500 text-white rounded-full font-medium hover:bg-brand-600 transition-all shadow-md hover:shadow-lg flex items-center text-lg">
+                                    หน้าถัดไป (องค์ประกอบที่ 3) <i class="fas fa-arrow-right ml-2"></i>
                                 </button>
                             </div>
                         </div>
@@ -1212,7 +1204,12 @@
         const ROUND = (new URLSearchParams(location.search).get('round') || (location.pathname.match(/round(\d+)/) || [])[1] || '2');
         const TB = n => ROUND === '2' ? n : `r${ROUND}_${n}`;
         if (ROUND === '2') document.write('<style>.round3-only{display:none!important}</style>');
-        else document.addEventListener('DOMContentLoaded', () => { const g = document.getElementById('comp-grid'); if (g) { g.classList.replace('max-w-4xl','max-w-6xl'); g.classList.add('lg:grid-cols-3'); g.classList.replace('gap-8','gap-6'); } });
+        else document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.comp2-num').forEach(e => e.textContent = 'องค์ประกอบที่ 3');
+            const l2 = document.getElementById('comp2-label'); if (l2) l2.textContent = 'องค์ประกอบที่ 3';
+            const c2 = document.getElementById('comp2-card'), c3 = document.getElementById('comp3-card'); if (c2 && c3) c2.before(c3);
+            const t2 = document.getElementById('sidebar-tab-evals_2'), t3 = document.getElementById('sidebar-tab-evals_3'); if (t2 && t3) t2.before(t3);
+            const g = document.getElementById('comp-grid'); if (g) { g.classList.replace('max-w-4xl','max-w-6xl'); g.classList.add('lg:grid-cols-3'); g.classList.replace('gap-8','gap-6'); } });
         if (ROUND !== '2') document.title = document.title.replace('ครูผู้ช่วย', `ครูผู้ช่วย ครั้งที่ ${ROUND}`);
         document.addEventListener('DOMContentLoaded', () => { const el = document.getElementById('home-eval-round'); if (el && ROUND !== '2') el.textContent = `ครั้งที่ ${ROUND}`; });
         // กำหนดการเชื่อมต่อกับ Supabase
@@ -2252,13 +2249,19 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
         window.renderAllPages = function() {
             // คำอธิบายการ์ดองค์ประกอบ 1 = รายชื่อด้านจากข้อมูลจริง
             try {
-                const secs = [...new Set((db.evals_1 || []).map(x => x['หัวข้อ']).filter(Boolean))];
-                const el = document.getElementById('comp1-desc');
-                if (el && secs.length) el.innerHTML = `<div class="text-sm font-medium text-slate-500 mb-2">ประกอบด้วย ${secs.length} ด้าน</div><ol class="space-y-1.5">` + secs.map((t,i) => `<li class="flex gap-2 leading-snug"><span class="shrink-0 w-6 h-6 mt-0.5 rounded-full bg-brand-50 text-brand-600 text-sm font-semibold flex items-center justify-center">${i+1}</span><span>${t.replace(/^\d+\.\s*/, '').replace(/</g,'&lt;')}</span></li>`).join('') + '</ol>';
-                const cnt = arr => new Set((arr || []).map(x => x['รายการประเมิน']).filter(Boolean)).size;
-                const sub = n => `<div class="text-sm font-medium text-slate-500 mb-2">ประกอบด้วย ${n} รายการประเมิน</div>`;
-                const d2 = document.getElementById('comp2-desc'); if (d2 && cnt(db.evals_2)) d2.innerHTML = sub(cnt(db.evals_2)) + 'วินัย ความรับผิดชอบ การทำงานร่วมกับผู้อื่น และการเป็นแบบอย่างที่ดี';
-                const d3 = document.getElementById('comp3-desc'); if (d3) d3.innerHTML = cnt(db.evals_3) ? sub(cnt(db.evals_3)) + 'การมีส่วนร่วมและการทำงานร่วมกับชุมชนและสังคม' : '<span class="text-slate-400">ยังไม่มีข้อมูล (เพิ่มได้ที่หน้าแอดมิน)</span>';
+                const strip = t => String(t).replace(/^[\d.]+\s*/, '').replace(/</g,'&lt;');
+                const listHtml = (head, arr, color) => `<div class="text-sm font-medium text-slate-500 mb-2">${head}</div><ol class="space-y-1.5">` + arr.map((t,i) => `<li class="flex gap-2 leading-snug"><span class="shrink-0 w-6 h-6 mt-0.5 rounded-full bg-${color}-50 text-${color}-600 text-sm font-semibold flex items-center justify-center">${i+1}</span><span>${strip(t)}</span></li>`).join('') + '</ol>';
+                const e1 = db.evals_1 || [], e2 = db.evals_2 || [], e3 = db.evals_3 || [];
+                const secs = [...new Set(e1.map(x => x['หัวข้อ']).filter(Boolean))];
+                const d1 = document.getElementById('comp1-desc');
+                if (d1 && secs.length) d1.innerHTML = listHtml(`${secs.length} หัวข้อ · ${e1.length} รายการประเมิน`, secs, 'brand');
+                const h2 = ['การมีวินัย คุณธรรม จริยธรรม และจรรยาบรรณวิชาชีพ'];
+                if (e2.some(x => /^2\./.test(x['รายการประเมิน'] || ''))) h2.push('การพัฒนาตนเอง');
+                const d2 = document.getElementById('comp2-desc');
+                if (d2 && e2.length) d2.innerHTML = listHtml(`${h2.length} หัวข้อ · ${e2.length} รายการประเมิน`, h2, 'amber');
+                const c3 = [...new Set(e3.map(x => x['รายการประเมิน']).filter(Boolean))];
+                const d3 = document.getElementById('comp3-desc');
+                if (d3) d3.innerHTML = e3.length ? listHtml(`${c3.length} หัวข้อ · ${e3.length} รายการประเมิน`, c3, 'sky') : '<span class="text-slate-400">ยังไม่มีข้อมูล</span>';
             } catch (e) { console.warn(e); }
             ['home-name','prof-name'].forEach(id => { if(document.getElementById(id)) document.getElementById(id).innerText = db.settings.Name || 'นายจิตรภาณุ ศรีหวัง (เก่ง)';});
             if(document.getElementById('prof-dob')) document.getElementById('prof-dob').innerText = db.settings.Dob || '30 กรกฎาคม 2543';
@@ -2564,7 +2567,7 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
                 'workload': 'จัดการภาระงาน',
                 'portfolio': 'จัดการผลงาน',
                 'evals_1': 'จัดการองค์ประกอบที่ 1 ด้านวิชาชีพ',
-                'evals_2': 'จัดการองค์ประกอบที่ 2 ด้านคุณลักษณะส่วนบุคคล',
+                'evals_2': `จัดการองค์ประกอบที่ ${ROUND !== '2' ? 3 : 2} ด้านคุณลักษณะส่วนบุคคล`,
                 'evals_3': 'จัดการองค์ประกอบที่ 2 ด้านสังคม'
             };
             document.getElementById('admin-section-title').innerText = titleMap[sectionVal] || 'จัดการระบบ';
@@ -3027,5 +3030,41 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
         // ลบ Event Listener ดักจับ input ใน admin-main-content สำหรับ Auto-save ออกตามคำขอ
         
     </script>
+<script>
+(function(){
+  const c = document.getElementById('bg-lines'); if (!c) return;
+  const x = c.getContext('2d'); let w = 0, h = 0; const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function rs(){ w = c.clientWidth; h = c.clientHeight; c.width = w * dpr; c.height = h * dpr; x.setTransform(dpr,0,0,dpr,0,0); }
+  rs(); addEventListener('resize', rs);
+  const N = 26; let t = 0;
+  function band(cy, amp, spread, speed, alpha, flip){
+    const g = x.createLinearGradient(0, 0, w, 0);
+    g.addColorStop(0, 'rgba(16,185,129,0)'); g.addColorStop(.18, `rgba(16,185,129,${alpha})`);
+    g.addColorStop(.55, `rgba(20,184,166,${alpha})`); g.addColorStop(.85, `rgba(59,130,246,${alpha*.8})`); g.addColorStop(1, 'rgba(59,130,246,0)');
+    x.strokeStyle = g;
+    for (let i = 0; i < N; i++) {
+      const k = i / (N - 1); x.globalAlpha = .25 + .75 * Math.sin(Math.PI * k);
+      x.beginPath();
+      for (let px = -10; px <= w + 10; px += 10) {
+        const u = px / w;
+        const y = cy + flip * (Math.sin(u * 6.6 + t * speed + k * 2.4) * amp * (.55 + k * .9)
+                + Math.sin(u * 2.9 - t * speed * .6 + k * 3.7) * amp * .7) + (k - .5) * spread;
+        px < 0 ? x.moveTo(px, y) : x.lineTo(px, y);
+      }
+      x.stroke();
+    }
+    x.globalAlpha = 1;
+  }
+  function draw(){
+    x.clearRect(0, 0, w, h); x.lineWidth = 1;
+    band(h * .72, h * .07, h * .16, .5, .38, 1);
+    band(h * .2, h * .05, h * .1, .35, .18, -1);
+  }
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let last = 0;
+  function loop(ts){ if (!document.hidden && ts - last > 33) { t += .035; draw(); last = ts; } requestAnimationFrame(loop); }
+  still ? draw() : requestAnimationFrame(loop);
+})();
+</script>
 </body>
 </html>
