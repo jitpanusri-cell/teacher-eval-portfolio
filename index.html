@@ -566,7 +566,7 @@
                     <div class="p-8 bg-white/80">
                         <span class="text-sm font-medium text-brand-600 uppercase tracking-widest mb-2 block">องค์ประกอบที่ 1</span>
                         <h3 class="text-3xl font-semibold text-slate-800 mb-2 group-hover:text-brand-600 transition-colors">ด้านวิชาชีพ</h3>
-                        <p id="comp1-desc" class="text-slate-600 text-lg line-clamp-3">การจัดการเรียนรู้ การส่งเสริมและสนับสนุนการจัดการเรียนรู้</p>
+                        <div id="comp1-desc" class="text-slate-600 text-lg">การจัดการเรียนรู้ การส่งเสริมและสนับสนุนการจัดการเรียนรู้</div>
                     </div>
                 </button>
                 
@@ -2151,7 +2151,7 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
             try {
                 const secs = [...new Set((db.evals_1 || []).map(x => x['หัวข้อ']).filter(Boolean))];
                 const el = document.getElementById('comp1-desc');
-                if (el && secs.length) el.textContent = `${secs.length} ด้าน: ` + secs.map(t => t.replace(/^\d+\.\s*/, '')).join(' / ');
+                if (el && secs.length) el.innerHTML = `<div class="text-sm font-medium text-slate-500 mb-2">ประกอบด้วย ${secs.length} ด้าน</div><ol class="space-y-1.5">` + secs.map((t,i) => `<li class="flex gap-2 leading-snug"><span class="shrink-0 w-6 h-6 mt-0.5 rounded-full bg-brand-50 text-brand-600 text-sm font-semibold flex items-center justify-center">${i+1}</span><span>${t.replace(/^\d+\.\s*/, '').replace(/</g,'&lt;')}</span></li>`).join('') + '</ol>';
             } catch (e) { console.warn(e); }
             ['home-name','prof-name'].forEach(id => { if(document.getElementById(id)) document.getElementById(id).innerText = db.settings.Name || 'นายจิตรภาณุ ศรีหวัง (เก่ง)';});
             if(document.getElementById('prof-dob')) document.getElementById('prof-dob').innerText = db.settings.Dob || '30 กรกฎาคม 2543';
