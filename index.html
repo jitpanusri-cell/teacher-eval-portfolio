@@ -582,13 +582,13 @@
                     </div>
                 </button>
                 
-                <button onclick="goToPage(6)" class="premium-card group relative p-0 flex flex-col justify-start h-full overflow-hidden text-left border border-slate-100 hover:-translate-y-1 hover:shadow-xl hover:shadow-amber-500/10 transition-all duration-300" data-aos="fade-left">
+                <button id="comp2-card" onclick="goToPage(6)" class="premium-card group relative p-0 flex flex-col justify-start h-full overflow-hidden text-left border border-slate-100 hover:-translate-y-1 hover:shadow-xl hover:shadow-amber-500/10 transition-all duration-300" data-aos="fade-left">
                     <div class="h-48 w-full shrink-0 bg-slate-100 relative overflow-hidden flex items-center justify-center">
                         <div class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent opacity-40 group-hover:opacity-60 group-hover:scale-105 transition-all duration-700"></div>
                         <div class="w-16 h-16 bg-white rounded-full shadow-lg flex items-center justify-center text-amber-500 text-3xl z-10 group-hover:scale-110 transition-transform"><i class="fas fa-laptop-code"></i></div>
                     </div>
                     <div class="p-8 bg-white/80 w-full flex-grow">
-                        <span class="text-sm font-medium text-amber-500 uppercase tracking-widest mb-2 block">องค์ประกอบที่ 2</span>
+                        <span class="text-sm font-medium text-amber-500 uppercase tracking-widest mb-2 block" id="comp2-label">องค์ประกอบที่ 2</span>
                         <h3 class="text-3xl font-semibold text-slate-800 mb-2 group-hover:text-amber-500 transition-colors">ด้านคุณลักษณะส่วนบุคคล</h3>
                         <div id="comp2-desc" class="text-slate-600 text-lg">วินัย ความรับผิดชอบ การทำงานร่วมกับผู้อื่น และการเป็นแบบอย่างที่ดี</div>
                     </div>
@@ -599,7 +599,7 @@
                         <div class="w-16 h-16 bg-white rounded-full shadow-lg flex items-center justify-center text-sky-500 text-3xl z-10 group-hover:scale-110 transition-transform"><i class="fas fa-people-group"></i></div>
                     </div>
                     <div class="p-8 bg-white/80 w-full flex-grow">
-                        <span class="text-sm font-medium text-sky-500 uppercase tracking-widest mb-2 block">ประเมินครั้งที่ 3–4</span>
+                        <span class="text-sm font-medium text-sky-500 uppercase tracking-widest mb-2 block">องค์ประกอบที่ 2</span>
                         <h3 class="text-3xl font-semibold text-slate-800 mb-2 group-hover:text-sky-500 transition-colors">ด้านสังคม</h3>
                         <div id="comp3-desc" class="text-slate-600 text-lg">การมีส่วนร่วมและการทำงานร่วมกับชุมชนและสังคม</div>
                     </div>
@@ -665,7 +665,7 @@
                                 <button onclick="goToPage(4)" class="px-6 py-3 bg-white border border-slate-200 text-slate-600 rounded-full font-medium hover:bg-slate-50 hover:text-brand-600 transition-all shadow-sm flex items-center text-lg">
                                     <i class="fas fa-arrow-left mr-2"></i> ย้อนกลับ
                                 </button>
-                                <button onclick="goToPage(6)" class="px-6 py-3 bg-brand-500 text-white rounded-full font-medium hover:bg-brand-600 transition-all shadow-md hover:shadow-lg flex items-center text-lg">
+                                <button onclick="goToPage(ROUND !== '2' ? 9 : 6)" class="px-6 py-3 bg-brand-500 text-white rounded-full font-medium hover:bg-brand-600 transition-all shadow-md hover:shadow-lg flex items-center text-lg">
                                     หน้าถัดไป (องค์ประกอบที่ 2) <i class="fas fa-arrow-right ml-2"></i>
                                 </button>
                             </div>
@@ -718,7 +718,7 @@
                         
                         <div class="w-full mx-auto border-t border-slate-100 bg-slate-50/50 p-6 md:p-10 mt-auto">
                             <div class="text-sm font-bold text-slate-600 tracking-wide mb-6 flex items-center justify-center">
-                                <i class="fas fa-th-large mr-2 text-amber-500"></i> ข้ามไปยังหัวข้อประเมินอื่น (องค์ประกอบที่ 2)
+                                <i class="fas fa-th-large mr-2 text-amber-500"></i> ข้ามไปยังหัวข้อประเมินอื่น (<span class="comp2-num">องค์ประกอบที่ 2</span>)
                             </div>
                             <div id="subtopics-container-2" class="flex flex-wrap justify-center gap-2.5 py-1"></div>
                             
@@ -726,10 +726,10 @@
                                 <button onclick="goToPage(1)" class="px-6 py-3 bg-white border border-slate-200 text-slate-600 rounded-full font-medium hover:bg-slate-50 hover:text-brand-600 transition-all shadow-sm flex items-center text-lg">
                                     <i class="fas fa-home mr-2"></i> หน้าหลัก
                                 </button>
-                                <button onclick="goToPage(5)" class="px-6 py-3 bg-white border border-slate-200 text-slate-600 rounded-full font-medium hover:bg-slate-50 hover:text-brand-600 transition-all shadow-sm flex items-center text-lg">
+                                <button onclick="goToPage(ROUND !== '2' ? 9 : 5)" class="px-6 py-3 bg-white border border-slate-200 text-slate-600 rounded-full font-medium hover:bg-slate-50 hover:text-brand-600 transition-all shadow-sm flex items-center text-lg">
                                     <i class="fas fa-arrow-left mr-2"></i> ย้อนกลับ
                                 </button>
-                                <button onclick="goToPage(ROUND !== '2' ? 9 : 7)" class="px-6 py-3 bg-brand-500 text-white rounded-full font-medium hover:bg-brand-600 transition-all shadow-md hover:shadow-lg flex items-center text-lg">
+                                <button onclick="goToPage(7)" class="px-6 py-3 bg-brand-500 text-white rounded-full font-medium hover:bg-brand-600 transition-all shadow-md hover:shadow-lg flex items-center text-lg">
                                     หน้าถัดไป (ผลงานที่โดดเด่น) <i class="fas fa-arrow-right ml-2"></i>
                                 </button>
                             </div>
@@ -754,7 +754,7 @@
                 <div class="flex justify-between items-end mb-4 px-4 relative h-12 flex-shrink-0">
                     <div class="relative w-full h-full overflow-hidden">
                         <h2 id="main-title-text-3" class="text-3xl md:text-4xl font-semibold text-slate-800 absolute bottom-0 left-0 transition-all duration-500 ease-in-out transform translate-y-0 opacity-100 w-[80%]">
-                            <span class="text-sky-500 font-normal">ด้านสังคม</span>
+                            องค์ประกอบที่ 2 <span class="text-sky-500 font-normal">ด้านสังคม</span>
                         </h2>
                         <h2 id="dynamic-title-text-3" class="text-xl md:text-3xl font-bold text-sky-600 absolute bottom-0 left-0 transition-all duration-500 ease-in-out transform translate-y-6 opacity-0 truncate w-[80%] pointer-events-none">
                         </h2>
@@ -782,7 +782,7 @@
                         
                         <div class="w-full mx-auto border-t border-slate-100 bg-slate-50/50 p-6 md:p-10 mt-auto">
                             <div class="text-sm font-bold text-slate-600 tracking-wide mb-6 flex items-center justify-center">
-                                <i class="fas fa-th-large mr-2 text-sky-500"></i> ข้ามไปยังหัวข้อประเมินอื่น (ด้านสังคม)
+                                <i class="fas fa-th-large mr-2 text-sky-500"></i> ข้ามไปยังหัวข้อประเมินอื่น (องค์ประกอบที่ 2)
                             </div>
                             <div id="subtopics-container-3" class="flex flex-wrap justify-center gap-2.5 py-1"></div>
                             
@@ -790,7 +790,7 @@
                                 <button onclick="goToPage(1)" class="px-6 py-3 bg-white border border-slate-200 text-slate-600 rounded-full font-medium hover:bg-slate-50 hover:text-brand-600 transition-all shadow-sm flex items-center text-lg">
                                     <i class="fas fa-home mr-2"></i> หน้าหลัก
                                 </button>
-                                <button onclick="goToPage(6)" class="px-6 py-3 bg-white border border-slate-200 text-slate-600 rounded-full font-medium hover:bg-slate-50 hover:text-brand-600 transition-all shadow-sm flex items-center text-lg">
+                                <button onclick="goToPage(5)" class="px-6 py-3 bg-white border border-slate-200 text-slate-600 rounded-full font-medium hover:bg-slate-50 hover:text-brand-600 transition-all shadow-sm flex items-center text-lg">
                                     <i class="fas fa-arrow-left mr-2"></i> ย้อนกลับ
                                 </button>
                                 <button onclick="goToPage(7)" class="px-6 py-3 bg-brand-500 text-white rounded-full font-medium hover:bg-brand-600 transition-all shadow-md hover:shadow-lg flex items-center text-lg">
@@ -862,10 +862,10 @@
                             <i class="fas fa-shield-alt mr-1.5"></i> องค์ประกอบที่ 1
                         </button>
                         <button type="button" onclick="selectAdminTab('evals_2')" id="sidebar-tab-evals_2" class="admin-sidebar-btn flex-shrink-0 px-4 py-2 rounded-xl text-xs md:text-sm font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 flex items-center transition-all shadow-sm">
-                            <i class="fas fa-laptop-code mr-1.5"></i> องค์ประกอบที่ 2
+                            <i class="fas fa-laptop-code mr-1.5"></i> <span class="comp2-num">องค์ประกอบที่ 2</span>
                         </button>
                         <button type="button" onclick="selectAdminTab('evals_3')" id="sidebar-tab-evals_3" class="round3-only admin-sidebar-btn flex-shrink-0 px-4 py-2 rounded-xl text-xs md:text-sm font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 flex items-center transition-all shadow-sm">
-                            <i class="fas fa-people-group mr-1.5"></i> ด้านสังคม
+                            <i class="fas fa-people-group mr-1.5"></i> องค์ประกอบที่ 2 ด้านสังคม
                         </button>
                     </div>
 
@@ -2565,7 +2565,7 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
                 'portfolio': 'จัดการผลงาน',
                 'evals_1': 'จัดการองค์ประกอบที่ 1 ด้านวิชาชีพ',
                 'evals_2': 'จัดการองค์ประกอบที่ 2 ด้านคุณลักษณะส่วนบุคคล',
-                'evals_3': 'จัดการด้านสังคม'
+                'evals_3': 'จัดการองค์ประกอบที่ 2 ด้านสังคม'
             };
             document.getElementById('admin-section-title').innerText = titleMap[sectionVal] || 'จัดการระบบ';
 
