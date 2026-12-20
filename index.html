@@ -285,6 +285,17 @@
         .blob { display: none !important; }
         #bg-lines { position:absolute; inset:0; width:100%; height:100%; transition: opacity .6s ease; }
         body.on-home #bg-lines { opacity: .7; }
+        .round-switch { position: relative; display: inline-flex; align-items: center; gap: 1rem; padding: .25rem 2rem .25rem 0; }
+        .round-opts { display: flex; gap: .5rem; padding-top: .5rem; }
+        .round-opts > * { opacity: 0; transform: translateX(-14px) scale(.7); pointer-events: none;
+            transition: opacity .3s ease, transform .45s cubic-bezier(.34,1.56,.64,1), background .2s, color .2s;
+            padding: .45rem 1rem; border-radius: 999px; background: #fff; border: 1px solid #e2e8f0; white-space: nowrap;
+            font-size: 1rem; font-weight: 600; color: #475569; box-shadow: 0 6px 16px -8px rgba(15,23,42,.25); }
+        .round-opts > a:hover { background: #22c55e; color: #fff; border-color: #22c55e; }
+        .round-opts > .off { color: #cbd5e1; cursor: not-allowed; box-shadow: none; }
+        .round-switch:hover .round-opts > *, .round-switch:focus-within .round-opts > *, .round-switch.open .round-opts > * { opacity: 1; transform: none; pointer-events: auto; }
+        .round-opts > *:nth-child(2) { transition-delay: .05s; } .round-opts > *:nth-child(3) { transition-delay: .1s; }
+        @media (max-width: 640px) { .round-opts > * { font-size: .8rem; padding: .3rem .7rem; } .round-switch { gap: .5rem; padding-right: 0; } }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
         @media (max-width: 640px) {
             .page-nav { display: grid !important; grid-template-columns: 1fr 1fr; gap: .6rem !important; }
@@ -413,7 +424,7 @@
                     <div class="space-y-1.5 pt-1">
                         <p class="text-lg md:text-3xl text-slate-600 font-medium" id="home-position">ตำแหน่ง ครูผู้ช่วย</p>
                         <div class="space-y-1.5 pt-3">
-                            <p class="text-3xl md:text-6xl font-semibold text-brand-600 drop-shadow-sm pt-2" id="home-eval-round">ครั้งที่ 2</p>
+                            <div class="round-switch" id="round-switch"><p class="text-3xl md:text-6xl font-semibold text-brand-600 drop-shadow-sm pt-2 cursor-pointer" id="home-eval-round" title="เปลี่ยนครั้งที่ประเมิน">ครั้งที่ 2</p><div class="round-opts" id="round-opts"></div></div>
                         </div>
                     </div>
                     
@@ -1209,7 +1220,16 @@
             const t2 = document.getElementById('sidebar-tab-evals_2'), t3 = document.getElementById('sidebar-tab-evals_3'); if (t2 && t3) t2.before(t3);
             const g = document.getElementById('comp-grid'); if (g) { g.classList.replace('max-w-4xl','max-w-none'); g.classList.add('lg:grid-cols-3'); g.classList.replace('gap-8','gap-6'); } });
         if (ROUND !== '2') document.title = document.title.replace('ครูผู้ช่วย', `ครูผู้ช่วย ครั้งที่ ${ROUND}`);
-        document.addEventListener('DOMContentLoaded', () => { const el = document.getElementById('home-eval-round'); if (el && ROUND !== '2') el.textContent = `ครั้งที่ ${ROUND}`; });
+        document.addEventListener('DOMContentLoaded', () => {
+            const el = document.getElementById('home-eval-round'); if (el && ROUND !== '2') el.textContent = `ครั้งที่ ${ROUND}`;
+            const box = document.getElementById('round-opts'), sw = document.getElementById('round-switch'); if (!box || !sw) return;
+            const ready = { '2': location.pathname, '3': location.pathname + '?round=3' };
+            box.innerHTML = ['1','2','3','4'].filter(r => r !== ROUND).map(r => ready[r]
+                ? `<a href="${ready[r]}">ครั้งที่ ${r}</a>`
+                : `<span class="off" title="ยังไม่เปิดใช้งาน">ครั้งที่ ${r}</span>`).join('');
+            el.addEventListener('click', e => { e.stopPropagation(); sw.classList.toggle('open'); });
+            document.addEventListener('click', () => sw.classList.remove('open'));
+        });
         // กำหนดการเชื่อมต่อกับ Supabase
         const { createClient } = supabase;
         const supabaseUrl = 'https://rqtiuaiimyzuayctgrwk.supabase.co';
