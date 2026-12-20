@@ -2315,6 +2315,23 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
                 const c3 = [...new Set(e3.map(x => x['รายการประเมิน']).filter(Boolean))];
                 const d3 = document.getElementById('comp3-desc');
                 if (d3) d3.innerHTML = e3.length ? listHtml([`${c3.length} หัวข้อ`, `${e3.length} รายการประเมิน`], c3, 'sky') : '<span class="text-slate-400">ยังไม่มีข้อมูล</span>';
+                // รูปปกการ์ด: รูปแรกที่พบในแต่ละองค์ประกอบ
+                const firstImg = arr => { for (const x of arr) { const m = String(x['คำอธิบาย'] || '').match(/<img[^>]+src=["']([^"']+)["']/i); if (m) return m[1]; } return null; };
+                [e1, e2, e3].forEach((arr, i) => {
+                    const head = document.querySelectorAll('#comp-grid > button')[i]?.firstElementChild;
+                    const src = firstImg(arr);
+                    if (!head || !src) return;
+                    let im = head.querySelector('img.comp-cover');
+                    if (!im) {
+                        im = document.createElement('img');
+                        im.className = 'comp-cover absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500';
+                        im.loading = 'lazy'; im.alt = '';
+                        head.prepend(im);
+                        const icon = head.querySelector('div');
+                        if (icon) icon.classList.add('hidden');
+                    }
+                    if (im.getAttribute('src') !== src) im.src = src;
+                });
             } catch (e) { console.warn(e); }
             ['home-name','prof-name'].forEach(id => { if(document.getElementById(id)) document.getElementById(id).innerText = db.settings.Name || 'นายจิตรภาณุ ศรีหวัง (เก่ง)';});
             if(document.getElementById('prof-dob')) document.getElementById('prof-dob').innerText = db.settings.Dob || '30 กรกฎาคม 2543';
