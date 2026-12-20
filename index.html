@@ -2320,7 +2320,7 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
                 [e1, e2, e3].forEach((arr, i) => {
                     const card = i === 0 ? document.querySelector('#comp-grid > button:not([id])') : document.getElementById(i === 1 ? 'comp2-card' : 'comp3-card');
                     const head = card?.firstElementChild;
-                    const src = firstImg(arr);
+                    const src = (db.settings && db.settings['CompCover' + (i + 1)]) || firstImg(arr);
                     if (!head || !src) return;
                     let im = head.querySelector('img.comp-cover');
                     if (!im) {
