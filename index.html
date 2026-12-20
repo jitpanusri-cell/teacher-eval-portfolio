@@ -525,7 +525,7 @@
         </div>
 
         <!-- Page 3: Workload -->
-        <div id="page-3" class="page-section p-4 md:p-8 max-w-5xl mx-auto mt-4 w-full pt-20">
+        <div id="page-3" class="page-section p-4 md:p-8 max-w-7xl mx-auto mt-4 w-full pt-20">
             <div class="flex items-end justify-between mb-8" data-aos="fade-down">
                 <div>
                     <h2 class="text-3xl md:text-4xl font-semibold text-slate-800">ภาระงาน</h2>
@@ -533,7 +533,7 @@
                 </div>
             </div>
             
-            <div class="premium-card p-8 md:p-10 border border-slate-100 space-y-8" data-aos="fade-up" data-aos-delay="100">
+            <div class="premium-card p-6 md:p-8 border border-slate-100 space-y-6" data-aos="fade-up" data-aos-delay="100">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center pb-6 border-b border-slate-200/60">
                    <h3 class="text-3xl font-bold text-slate-800 flex items-center"><i class="fas fa-chalkboard-teacher text-brand-500 mr-3"></i> <span id="workload-term-display">ภาระงานภาคเรียนที่ 1/2569</span></h3>
                    <span id="workload-summary-display" class="bg-brand-100 text-brand-700 px-5 py-2.5 rounded-2xl font-semibold text-lg mt-3 md:mt-0 shadow-sm">ชั่วโมงตามตารางสอน รวม 20 ชั่วโมง/สัปดาห์</span>
@@ -541,8 +541,9 @@
 
                 <div id="wl-stats" class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4"></div>
 
+                <div class="grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-6 items-start">
                 <div>
-                    <h4 class="text-2xl font-bold text-slate-800 mb-4 flex items-center"><i class="fas fa-book-open text-brand-500 mr-3"></i> 1. รายวิชาที่ทำการสอน</h4>
+                    <h4 class="text-2xl font-bold text-slate-800 mb-3 flex items-center"><i class="fas fa-book-open text-brand-500 mr-3"></i> 1. รายวิชาที่ทำการสอน</h4>
                     <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white/80 shadow-sm">
                         <table class="w-full text-left border-collapse">
                             <thead>
@@ -559,22 +560,25 @@
                     </div>
                 </div>
 
+                <div class="space-y-6">
                 <div>
-                    <h4 class="text-2xl font-bold text-slate-800 mb-4 flex items-center"><i class="fas fa-users text-blue-600 mr-3"></i> 2. กิจกรรมพัฒนาผู้เรียน</h4>
-                    <div class="bg-blue-50/40 border border-blue-100 rounded-2xl p-6 shadow-sm">
-                        <ul class="space-y-3" id="workload-activity-list">
+                    <h4 class="text-2xl font-bold text-slate-800 mb-3 flex items-center"><i class="fas fa-users text-blue-600 mr-3"></i> 2. กิจกรรมพัฒนาผู้เรียน</h4>
+                    <div class="bg-blue-50/40 border border-blue-100 rounded-2xl p-4 shadow-sm">
+                        <ul class="space-y-2.5" id="workload-activity-list">
                             <li class="text-slate-500 text-lg">กำลังโหลดข้อมูล...</li>
                         </ul>
                     </div>
                 </div>
 
                 <div>
-                    <h4 class="text-2xl font-bold text-slate-800 mb-4 flex items-center"><i class="fas fa-tasks text-amber-600 mr-3"></i> 3. งานพิเศษที่ได้รับมอบหมาย</h4>
-                    <div class="bg-amber-50/40 border border-amber-100 rounded-2xl p-6 shadow-sm">
-                        <ul class="space-y-3" id="workload-special-list">
+                    <h4 class="text-2xl font-bold text-slate-800 mb-3 flex items-center"><i class="fas fa-tasks text-amber-600 mr-3"></i> 3. งานพิเศษที่ได้รับมอบหมาย</h4>
+                    <div class="bg-amber-50/40 border border-amber-100 rounded-2xl p-4 shadow-sm">
+                        <ul class="space-y-2.5" id="workload-special-list">
                             <li class="text-slate-500 text-lg">กำลังโหลดข้อมูล...</li>
                         </ul>
                     </div>
+                </div>
+                </div>
                 </div>
             </div>
             
@@ -2430,21 +2434,21 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
                 const num = v => parseFloat(v) || 0;
                 const teachH = subj.reduce((a, w) => a + num(w['จำนวนชั่วโมง']), 0), actH = acts.reduce((a, w) => a + num(w['จำนวนชั่วโมง']), 0);
                 const maxH = Math.max(1, ...subj.map(w => num(w['จำนวนชั่วโมง'])));
-                const stat = (n, unit, label, color, icon) => `<div class="rounded-2xl border border-${color}-100 bg-${color}-50/60 px-4 py-4 md:px-5"><div class="flex items-center gap-2 text-${color}-700 text-sm md:text-base font-medium"><i class="fas ${icon}"></i>${label}</div><div class="mt-1 text-slate-800"><span class="text-3xl md:text-4xl font-bold">${n}</span> <span class="text-base text-slate-500">${unit}</span></div></div>`;
+                const stat = (n, unit, label, color, icon) => `<div class="rounded-2xl border border-${color}-100 bg-${color}-50/60 px-4 py-4 md:px-5"><div class="flex items-center gap-2 text-${color}-700 text-sm md:text-base font-medium whitespace-nowrap"><i class="fas ${icon}"></i>${label}</div><div class="mt-1 text-slate-800"><span class="text-3xl md:text-4xl font-bold">${n}</span> <span class="text-base text-slate-500">${unit}</span></div></div>`;
                 const st = document.getElementById('wl-stats');
                 if (st) st.innerHTML = stat(teachH, 'คาบ/สัปดาห์', 'สอนในรายวิชา', 'brand', 'fa-chalkboard') + stat(subj.length, 'รายวิชา', 'รายวิชาที่สอน', 'emerald', 'fa-book')
-                    + stat(actH || acts.length, actH ? 'คาบ/สัปดาห์' : 'กิจกรรม', 'กิจกรรมพัฒนาผู้เรียน'.replace('พัฒนาผู้เรียน',''), 'blue', 'fa-users') + stat(specs.length, 'งาน', 'งานพิเศษ', 'amber', 'fa-star');
+                    + stat(actH || acts.length, actH ? 'คาบ/สัปดาห์' : 'กิจกรรม', 'กิจกรรมพัฒนาผู้เรียน', 'blue', 'fa-users') + stat(specs.length, 'งาน', 'งานพิเศษ', 'amber', 'fa-star');
                 const row = (w, color, icon) => {
                     const h = w['จำนวนชั่วโมง'] ? `<span class="shrink-0 bg-${color}-100 text-${color}-700 text-sm px-3 py-1 rounded-full font-semibold whitespace-nowrap">${w['จำนวนชั่วโมง']} คาบ</span>` : '';
-                    return `<li class="flex items-center gap-4 bg-white px-5 py-4 rounded-2xl border border-${color}-100"><div class="shrink-0 w-10 h-10 rounded-xl bg-${color}-50 text-${color}-600 flex items-center justify-center"><i class="fas ${icon}"></i></div><div class="flex-1 min-w-0"><div class="font-semibold text-slate-800 text-lg leading-snug">${w['รายการ'] || '-'}</div>${w['รายละเอียด'] ? `<div class="text-slate-500 text-base mt-0.5">${lvl(w['รายละเอียด'])}</div>` : ''}</div>${h}</li>`;
+                    return `<li class="flex items-center gap-4 bg-white px-4 py-3 rounded-2xl border border-${color}-100"><div class="shrink-0 w-10 h-10 rounded-xl bg-${color}-50 text-${color}-600 flex items-center justify-center"><i class="fas ${icon}"></i></div><div class="flex-1 min-w-0"><div class="font-semibold text-slate-800 text-lg leading-snug">${w['รายการ'] || '-'}</div>${w['รายละเอียด'] ? `<div class="text-slate-500 text-base mt-0.5">${lvl(w['รายละเอียด'])}</div>` : ''}</div>${h}</li>`;
                 };
                 subj.forEach(w => {
                     const h = num(w['จำนวนชั่วโมง']);
                     htmlSubject += `
                         <tr class="hover:bg-brand-50/30 transition-colors border-b border-slate-100 last:border-0">
-                            <td class="py-4 px-6"><div class="flex items-center"><div class="w-11 h-11 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mr-4 shrink-0"><i class="fas fa-book"></i></div><span class="font-semibold text-slate-800 text-lg">${w['รายการ'] || '-'}</span></div></td>
-                            <td class="py-4 px-6 text-center"><span class="inline-block px-3 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold text-base whitespace-nowrap" title="${w['รายละเอียด'] || ''}">${lvl(w['รายละเอียด'])}</span></td>
-                            <td class="py-4 px-6"><div class="flex items-center gap-3 justify-end md:justify-start"><div class="hidden md:block flex-1 h-2 rounded-full bg-slate-100 overflow-hidden min-w-[60px]"><div class="h-full rounded-full bg-brand-500" style="width:${Math.round(h / maxH * 100)}%"></div></div><span class="whitespace-nowrap"><span class="text-2xl font-bold text-slate-800">${h || '-'}</span> <span class="text-sm text-slate-500">คาบ</span></span></div></td>
+                            <td class="py-3 px-5"><div class="flex items-center"><div class="w-11 h-11 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mr-4 shrink-0"><i class="fas fa-book"></i></div><span class="font-semibold text-slate-800 text-lg">${w['รายการ'] || '-'}</span></div></td>
+                            <td class="py-3 px-3 text-center"><span class="inline-block px-3 py-1 rounded-lg bg-slate-100 text-slate-700 font-semibold text-base whitespace-nowrap" title="${w['รายละเอียด'] || ''}">${lvl(w['รายละเอียด'])}</span></td>
+                            <td class="py-3 px-5"><div class="flex items-center gap-3 justify-end md:justify-start"><div class="hidden md:block flex-1 h-2 rounded-full bg-slate-100 overflow-hidden min-w-[60px]"><div class="h-full rounded-full bg-brand-500" style="width:${Math.round(h / maxH * 100)}%"></div></div><span class="whitespace-nowrap"><span class="text-2xl font-bold text-slate-800">${h || '-'}</span> <span class="text-sm text-slate-500">คาบ</span></span></div></td>
                         </tr>`;
                 });
                 htmlAct = acts.map(w => row(w, 'blue', 'fa-users')).join('');
