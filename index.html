@@ -3036,14 +3036,14 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
   const x = c.getContext('2d'); let w = 0, h = 0; const dpr = Math.min(window.devicePixelRatio || 1, 2);
   function rs(){ w = c.clientWidth; h = c.clientHeight; c.width = w * dpr; c.height = h * dpr; x.setTransform(dpr,0,0,dpr,0,0); }
   rs(); addEventListener('resize', rs);
-  const N = 26; let t = 0;
+  const N = 6; let t = 0;
   function band(cy, amp, spread, speed, alpha, flip){
     const g = x.createLinearGradient(0, 0, w, 0);
     g.addColorStop(0, 'rgba(16,185,129,0)'); g.addColorStop(.18, `rgba(16,185,129,${alpha})`);
     g.addColorStop(.55, `rgba(20,184,166,${alpha})`); g.addColorStop(.85, `rgba(59,130,246,${alpha*.8})`); g.addColorStop(1, 'rgba(59,130,246,0)');
     x.strokeStyle = g;
     for (let i = 0; i < N; i++) {
-      const k = i / (N - 1); x.globalAlpha = .25 + .75 * Math.sin(Math.PI * k);
+      const k = i / (N - 1); x.globalAlpha = .45 + .55 * Math.sin(Math.PI * k);
       x.beginPath();
       for (let px = -10; px <= w + 10; px += 10) {
         const u = px / w;
@@ -3056,13 +3056,12 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
     x.globalAlpha = 1;
   }
   function draw(){
-    x.clearRect(0, 0, w, h); x.lineWidth = 1;
-    band(h * .72, h * .07, h * .16, .5, .38, 1);
-    band(h * .2, h * .05, h * .1, .35, .18, -1);
+    x.clearRect(0, 0, w, h); x.lineWidth = 1.6;
+    band(h * .74, h * .05, h * .22, .5, .22, 1);
   }
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let last = 0;
-  function loop(ts){ if (!document.hidden && ts - last > 33) { t += .035; draw(); last = ts; } requestAnimationFrame(loop); }
+  function loop(ts){ if (!document.hidden && ts - last > 33) { t += .012; draw(); last = ts; } requestAnimationFrame(loop); }
   still ? draw() : requestAnimationFrame(loop);
 })();
 </script>
