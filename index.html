@@ -282,6 +282,12 @@
         .page-section.active { animation: fadeSoft .35s ease-out forwards; }
         @keyframes fadeSoft { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+        @media (max-width: 640px) {
+            .page-nav { display: grid !important; grid-template-columns: 1fr 1fr; gap: .6rem !important; }
+            .page-nav > button { justify-content: center; white-space: nowrap; font-size: .95rem !important; padding: .7rem .9rem !important; }
+            .page-nav > button.bg-brand-500 { grid-column: 1 / -1; order: -1; padding: .85rem 1rem !important; }
+            #global-footer { padding-bottom: 5.5rem; font-size: .75rem; }
+        }
     </style>
 </head>
 <body class="text-slate-800 font-normal antialiased min-h-screen flex flex-col selection:bg-brand-200 selection:text-brand-900 relative">
@@ -450,7 +456,7 @@
                 </div>
             </div>
             
-            <div class="mt-12 flex justify-center items-center gap-4 pb-8" data-aos="fade-up">
+            <div class="page-nav mt-12 flex justify-center items-center gap-4 pb-8" data-aos="fade-up">
                 <button onclick="goToPage(1)" class="px-6 py-3 bg-white border border-slate-200 text-slate-600 rounded-full font-medium hover:bg-slate-50 hover:text-brand-600 transition-all shadow-sm flex items-center text-lg">
                     <i class="fas fa-home mr-2"></i> หน้าหลัก
                 </button>
@@ -512,7 +518,7 @@
                 </div>
             </div>
             
-            <div class="mt-12 flex justify-center items-center gap-4 pb-8" data-aos="fade-up">
+            <div class="page-nav mt-12 flex justify-center items-center gap-4 pb-8" data-aos="fade-up">
                 <button onclick="goToPage(1)" class="px-6 py-3 bg-white border border-slate-200 text-slate-600 rounded-full font-medium hover:bg-slate-50 hover:text-brand-600 transition-all shadow-sm flex items-center text-lg">
                     <i class="fas fa-home mr-2"></i> หน้าหลัก
                 </button>
@@ -557,7 +563,7 @@
                 </button>
             </div>
             
-            <div class="mt-12 flex justify-center items-center gap-4 pb-8" data-aos="fade-up">
+            <div class="page-nav mt-12 flex justify-center items-center gap-4 pb-8" data-aos="fade-up">
                 <button onclick="goToPage(1)" class="px-6 py-3 bg-white border border-slate-200 text-slate-600 rounded-full font-medium hover:bg-slate-50 hover:text-brand-600 transition-all shadow-sm flex items-center text-lg">
                     <i class="fas fa-home mr-2"></i> หน้าหลัก
                 </button>
@@ -609,7 +615,7 @@
                             </div>
                             <div id="subtopics-container-1" class="flex flex-wrap justify-center gap-2.5 py-1"></div>
                             
-                            <div class="mt-12 flex justify-center items-center gap-4 pb-8">
+                            <div class="page-nav mt-12 flex justify-center items-center gap-4 pb-8">
                                 <button onclick="goToPage(1)" class="px-6 py-3 bg-white border border-slate-200 text-slate-600 rounded-full font-medium hover:bg-slate-50 hover:text-brand-600 transition-all shadow-sm flex items-center text-lg">
                                     <i class="fas fa-home mr-2"></i> หน้าหลัก
                                 </button>
@@ -673,7 +679,7 @@
                             </div>
                             <div id="subtopics-container-2" class="flex flex-wrap justify-center gap-2.5 py-1"></div>
                             
-                            <div class="mt-12 flex justify-center items-center gap-4 pb-8">
+                            <div class="page-nav mt-12 flex justify-center items-center gap-4 pb-8">
                                 <button onclick="goToPage(1)" class="px-6 py-3 bg-white border border-slate-200 text-slate-600 rounded-full font-medium hover:bg-slate-50 hover:text-brand-600 transition-all shadow-sm flex items-center text-lg">
                                     <i class="fas fa-home mr-2"></i> หน้าหลัก
                                 </button>
@@ -707,7 +713,7 @@
                 <div class="col-span-full py-8 text-center text-slate-500 text-xl">กำลังดึงข้อมูลผลงานแบบเรียลไทม์...</div>
             </div>
             
-            <div class="mt-12 flex justify-center items-center gap-4 pb-8" data-aos="fade-up">
+            <div class="page-nav mt-12 flex justify-center items-center gap-4 pb-8" data-aos="fade-up">
                 <button onclick="goToPage(1)" class="px-6 py-3 bg-white border border-slate-200 text-slate-600 rounded-full font-medium hover:bg-slate-50 hover:text-brand-600 transition-all shadow-sm flex items-center text-lg">
                     <i class="fas fa-home mr-2"></i> หน้าหลัก
                 </button>
@@ -2230,10 +2236,10 @@ window.loginAdmin = async function() {
                             <td class="py-4 px-6 text-center"><span class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 shadow-sm">${hrs}</span></td>
                         </tr>`;
                     } else if(cat.includes('กิจกรรม')) {
-                        let hrs = w['จำนวนชั่วโมง'] ? `<span class="bg-blue-100 text-blue-700 text-xs px-2.5 py-0.5 rounded-full ml-2 shadow-sm font-semibold">${w['จำนวนชั่วโมง']} คาบ</span>` : '';
+                        let hrs = w['จำนวนชั่วโมง'] ? `<span class="bg-blue-100 text-blue-700 text-xs px-2.5 py-0.5 rounded-full ml-2 shadow-sm font-semibold whitespace-nowrap inline-block">${w['จำนวนชั่วโมง']} คาบ</span>` : '';
                         htmlAct += `<li class="flex items-start bg-white p-3.5 rounded-2xl shadow-sm border border-blue-50 hover:shadow-md transition-shadow"><i class="fas fa-check-circle text-blue-500 mt-1 mr-3 text-base"></i><div class="text-slate-700 text-base"><span class="font-semibold">${w['รายการ']}</span> <span class="text-slate-500 text-sm">(${w['รายละเอียด'] || '-'})</span> ${hrs}</div></li>`;
                     } else if(cat.includes('งานพิเศษ')) {
-                        let hrs = w['จำนวนชั่วโมง'] ? `<span class="bg-amber-100 text-amber-800 text-xs px-2.5 py-0.5 rounded-full ml-2 shadow-sm font-semibold">${w['จำนวนชั่วโมง']} คาบ</span>` : '';
+                        let hrs = w['จำนวนชั่วโมง'] ? `<span class="bg-amber-100 text-amber-800 text-xs px-2.5 py-0.5 rounded-full ml-2 shadow-sm font-semibold whitespace-nowrap inline-block">${w['จำนวนชั่วโมง']} คาบ</span>` : '';
                         htmlSpec += `<li class="flex items-start bg-white p-3.5 rounded-2xl shadow-sm border border-amber-50 hover:shadow-md transition-shadow"><i class="fas fa-star text-amber-500 mt-1 mr-3 text-base"></i><div class="text-slate-700 text-base"><span class="font-semibold">${w['รายการ']}</span> <span class="text-slate-500 text-sm">(${w['รายละเอียด'] || '-'})</span> ${hrs}</div></li>`;
                     }
                 });
