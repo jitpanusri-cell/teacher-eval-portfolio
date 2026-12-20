@@ -2318,7 +2318,8 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
                 // รูปปกการ์ด: รูปแรกที่พบในแต่ละองค์ประกอบ
                 const firstImg = arr => { for (const x of arr) { const m = String(x['คำอธิบาย'] || '').match(/<img[^>]+src=["']([^"']+)["']/i); if (m) return m[1]; } return null; };
                 [e1, e2, e3].forEach((arr, i) => {
-                    const head = document.querySelectorAll('#comp-grid > button')[i]?.firstElementChild;
+                    const card = i === 0 ? document.querySelector('#comp-grid > button:not([id])') : document.getElementById(i === 1 ? 'comp2-card' : 'comp3-card');
+                    const head = card?.firstElementChild;
                     const src = firstImg(arr);
                     if (!head || !src) return;
                     let im = head.querySelector('img.comp-cover');
