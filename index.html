@@ -281,6 +281,14 @@
         .blob { animation: none !important; opacity: .35 !important; }
         .page-section.active { animation: fadeSoft .35s ease-out forwards; }
         @keyframes fadeSoft { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+        .bg-waves { position:absolute; inset:0; overflow:hidden; }
+        .bg-waves .wave { position:absolute; left:0; width:200%; will-change:transform; animation: waveX linear infinite; }
+        .bg-waves .w1 { bottom:0; height:38vh; fill:rgba(34,197,94,.07); animation-duration:38s; }
+        .bg-waves .w2 { bottom:0; height:30vh; fill:rgba(16,185,129,.08); animation-duration:26s; animation-direction:reverse; }
+        .bg-waves .w3 { bottom:0; height:20vh; fill:rgba(59,130,246,.06); animation-duration:18s; }
+        .bg-waves .w4 { top:0; height:26vh; fill:rgba(34,197,94,.05); animation-duration:44s; animation-direction:reverse; }
+        @keyframes waveX { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        @media (max-width: 640px) { .bg-waves .w1 { height:24vh; } .bg-waves .w2 { height:19vh; } .bg-waves .w3 { height:13vh; } .bg-waves .w4 { height:14vh; } }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
         @media (max-width: 640px) {
             .page-nav { display: grid !important; grid-template-columns: 1fr 1fr; gap: .6rem !important; }
@@ -316,6 +324,12 @@
         <div class="blob blob-1"></div>
         <div class="blob blob-2"></div>
         <div class="blob blob-3"></div>
+        <div class="bg-waves">
+            <svg class="wave w1" viewBox="0 0 2880 320" preserveAspectRatio="none"><path d="M0,192 C240,128 480,128 720,176 C960,224 1200,256 1440,192 C1680,128 1920,128 2160,176 C2400,224 2640,256 2880,192 L2880,320 L0,320Z"/></svg>
+            <svg class="wave w2" viewBox="0 0 2880 320" preserveAspectRatio="none"><path d="M0,224 C240,272 480,272 720,224 C960,176 1200,144 1440,224 C1680,272 1920,272 2160,224 C2400,176 2640,144 2880,224 L2880,320 L0,320Z"/></svg>
+            <svg class="wave w3" viewBox="0 0 2880 320" preserveAspectRatio="none"><path d="M0,256 C360,208 720,208 1080,240 C1260,256 1380,272 1440,256 C1800,208 2160,208 2520,240 C2700,256 2820,272 2880,256 L2880,320 L0,320Z"/></svg>
+            <svg class="wave w4" viewBox="0 0 2880 320" preserveAspectRatio="none"><path d="M0,96 C240,48 480,48 720,96 C960,144 1200,160 1440,96 C1680,48 1920,48 2160,96 C2400,144 2640,160 2880,96 L2880,0 L0,0Z"/></svg>
+        </div>
     </div>
     <div class="emoji-bg-container">
         <div class="floating-emoji em-1">📚</div>
@@ -557,7 +571,7 @@
                 <h2 class="text-3xl md:text-4xl font-semibold text-slate-800 mb-2">องค์ประกอบการประเมิน</h2>
                 <p class="text-slate-600 text-xl">คลิกเพื่อดูรายละเอียดการประเมินในแต่ละด้าน</p>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto w-full">
+            <div id="comp-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto w-full">
                 <button onclick="goToPage(5)" class="premium-card group relative p-0 flex flex-col justify-start h-full overflow-hidden text-left border border-slate-100 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-500/10 transition-all duration-300" data-aos="fade-right">
                     <div class="h-48 w-full shrink-0 bg-slate-100 relative overflow-hidden flex items-center justify-center">
                         <div class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent opacity-40 group-hover:opacity-60 group-hover:scale-105 transition-all duration-700"></div>
@@ -578,7 +592,18 @@
                     <div class="p-8 bg-white/80 w-full flex-grow">
                         <span class="text-sm font-medium text-amber-500 uppercase tracking-widest mb-2 block">องค์ประกอบที่ 2</span>
                         <h3 class="text-3xl font-semibold text-slate-800 mb-2 group-hover:text-amber-500 transition-colors">ด้านคุณลักษณะส่วนบุคคล</h3>
-                        <div class="text-slate-600 text-lg"><div class="text-sm font-medium text-slate-500 mb-2">ประกอบด้วย</div><ol class="space-y-1.5"><li class="flex gap-2 leading-snug"><span class="shrink-0 w-6 h-6 mt-0.5 rounded-full bg-amber-50 text-amber-600 text-sm font-semibold flex items-center justify-center">1</span><span>วินัย คุณธรรม จริยธรรม และจรรยาบรรณวิชาชีพ</span></li><li class="flex gap-2 leading-snug"><span class="shrink-0 w-6 h-6 mt-0.5 rounded-full bg-amber-50 text-amber-600 text-sm font-semibold flex items-center justify-center">2</span><span>การดำรงชีวิตตามหลักปรัชญาของเศรษฐกิจพอเพียง</span></li></ol></div>
+                        <div id="comp2-desc" class="text-slate-600 text-lg">วินัย ความรับผิดชอบ การทำงานร่วมกับผู้อื่น และการเป็นแบบอย่างที่ดี</div>
+                    </div>
+                </button>
+                <button id="comp3-card" onclick="goToPage(9)" class="round3-only premium-card group relative p-0 flex flex-col justify-start h-full overflow-hidden text-left border border-slate-100 hover:-translate-y-1 hover:shadow-xl hover:shadow-sky-500/10 transition-all duration-300">
+                    <div class="h-48 w-full shrink-0 bg-slate-100 relative overflow-hidden flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent opacity-40 group-hover:opacity-60 group-hover:scale-105 transition-all duration-700"></div>
+                        <div class="w-16 h-16 bg-white rounded-full shadow-lg flex items-center justify-center text-sky-500 text-3xl z-10 group-hover:scale-110 transition-transform"><i class="fas fa-people-group"></i></div>
+                    </div>
+                    <div class="p-8 bg-white/80 w-full flex-grow">
+                        <span class="text-sm font-medium text-sky-500 uppercase tracking-widest mb-2 block">ประเมินครั้งที่ 3–4</span>
+                        <h3 class="text-3xl font-semibold text-slate-800 mb-2 group-hover:text-sky-500 transition-colors">ด้านสังคม</h3>
+                        <div id="comp3-desc" class="text-slate-600 text-lg">การมีส่วนร่วมและการทำงานร่วมกับชุมชนและสังคม</div>
                     </div>
                 </button>
             </div>
@@ -706,7 +731,7 @@
                                 <button onclick="goToPage(5)" class="px-6 py-3 bg-white border border-slate-200 text-slate-600 rounded-full font-medium hover:bg-slate-50 hover:text-brand-600 transition-all shadow-sm flex items-center text-lg">
                                     <i class="fas fa-arrow-left mr-2"></i> ย้อนกลับ
                                 </button>
-                                <button onclick="goToPage(7)" class="px-6 py-3 bg-brand-500 text-white rounded-full font-medium hover:bg-brand-600 transition-all shadow-md hover:shadow-lg flex items-center text-lg">
+                                <button onclick="goToPage(ROUND !== '2' ? 9 : 7)" class="px-6 py-3 bg-brand-500 text-white rounded-full font-medium hover:bg-brand-600 transition-all shadow-md hover:shadow-lg flex items-center text-lg">
                                     หน้าถัดไป (ผลงานที่โดดเด่น) <i class="fas fa-arrow-right ml-2"></i>
                                 </button>
                             </div>
@@ -720,6 +745,70 @@
                     <button onclick="prevSlide(2)" id="btn-prev-2" class="w-12 h-12 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-100 disabled:opacity-20 transition-colors"><i class="fas fa-chevron-left text-lg"></i></button>
                     <div class="text-slate-500 font-medium min-w-[4rem] text-center"><span id="slide2-counter" class="text-slate-800 font-medium text-lg">0 / 0</span></div>
                     <button onclick="nextSlide(2)" id="btn-next-2" class="w-12 h-12 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center hover:bg-amber-50 hover:text-white disabled:opacity-20 transition-colors"><i class="fas fa-chevron-right text-lg"></i></button>
+                </div>
+            </div>
+        </div>
+
+<!-- Page 9: ด้านสังคม (รอบ 3 ขึ้นไป) -->
+        <div id="page-9" class="page-section fixed inset-0 z-40 w-full h-screen bg-transparent pointer-events-auto">
+            <div class="w-full h-full max-w-[96%] mx-auto flex flex-col pt-8 pb-0 relative">
+                
+                <div class="flex justify-between items-end mb-4 px-4 relative h-12 flex-shrink-0">
+                    <div class="relative w-full h-full overflow-hidden">
+                        <h2 id="main-title-text-3" class="text-3xl md:text-4xl font-semibold text-slate-800 absolute bottom-0 left-0 transition-all duration-500 ease-in-out transform translate-y-0 opacity-100 w-[80%]">
+                            <span class="text-sky-500 font-normal">ด้านสังคม</span>
+                        </h2>
+                        <h2 id="dynamic-title-text-3" class="text-xl md:text-3xl font-bold text-sky-600 absolute bottom-0 left-0 transition-all duration-500 ease-in-out transform translate-y-6 opacity-0 truncate w-[80%] pointer-events-none">
+                        </h2>
+                    </div>
+                    <button onclick="goToPage(4)" class="absolute right-4 bottom-0 px-5 py-2 bg-white border border-slate-200 rounded-full text-slate-700 font-medium hover:bg-slate-50 transition-all text-sm flex items-center shadow-sm z-10">
+                        <i class="fas fa-arrow-left mr-2"></i>กลับ
+                    </button>
+                </div>
+
+                <div class="premium-card relative border border-slate-100 shadow-sm overflow-hidden flex flex-col flex-1 rounded-b-none" data-aos="fade-up">
+                    <div class="w-full h-1.5 bg-slate-100 absolute top-0 left-0 z-20 flex-shrink-0"><div id="progress-bar-3" class="h-full bg-sky-500 transition-all duration-500" style="width: 0%;"></div></div>
+                    
+                    <div id="slide3-scroll-area" class="flex-1 overflow-y-auto custom-scrollbar pt-1.5 pb-24" onscroll="handleScrollDynamics(3)">
+                        <div class="px-10 md:px-16 py-6 border-b border-slate-100 bg-white/90 text-left mt-4">
+                            <span class="inline-block px-5 py-2 bg-sky-50 text-sky-700 text-base md:text-lg font-bold rounded-2xl mb-3 shadow-sm dynamic-presentation-title" id="slide3-category">หัวข้อหลัก</span>
+                            <h3 class="font-bold text-slate-900 leading-[1.4] mb-3 dynamic-presentation-title" id="slide3-title">รายการประเมิน</h3>
+                            <p id="slide3-subtitle" class="font-bold text-sky-600 mt-2 dynamic-presentation-title">หัวข้อย่อย</p>
+                        </div>
+
+                        <div class="px-8 pb-8 pt-4 md:px-14 md:pb-14 md:pt-4 bg-white/80 min-h-[50vh]">
+                            <div class="desc-content pr-2 md:pr-4">
+                                <div id="slide3-desc" class="text-slate-700">กำลังโหลดข้อมูล...</div>
+                            </div>
+                        </div>
+                        
+                        <div class="w-full mx-auto border-t border-slate-100 bg-slate-50/50 p-6 md:p-10 mt-auto">
+                            <div class="text-sm font-bold text-slate-600 tracking-wide mb-6 flex items-center justify-center">
+                                <i class="fas fa-th-large mr-2 text-sky-500"></i> ข้ามไปยังหัวข้อประเมินอื่น (ด้านสังคม)
+                            </div>
+                            <div id="subtopics-container-3" class="flex flex-wrap justify-center gap-2.5 py-1"></div>
+                            
+                            <div class="page-nav mt-12 flex justify-center items-center gap-4 pb-8">
+                                <button onclick="goToPage(1)" class="px-6 py-3 bg-white border border-slate-200 text-slate-600 rounded-full font-medium hover:bg-slate-50 hover:text-brand-600 transition-all shadow-sm flex items-center text-lg">
+                                    <i class="fas fa-home mr-2"></i> หน้าหลัก
+                                </button>
+                                <button onclick="goToPage(6)" class="px-6 py-3 bg-white border border-slate-200 text-slate-600 rounded-full font-medium hover:bg-slate-50 hover:text-brand-600 transition-all shadow-sm flex items-center text-lg">
+                                    <i class="fas fa-arrow-left mr-2"></i> ย้อนกลับ
+                                </button>
+                                <button onclick="goToPage(7)" class="px-6 py-3 bg-brand-500 text-white rounded-full font-medium hover:bg-brand-600 transition-all shadow-md hover:shadow-lg flex items-center text-lg">
+                                    หน้าถัดไป (ผลงานที่โดดเด่น) <i class="fas fa-arrow-right ml-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="fixed bottom-8 left-1/2 transform -translate-x-1/2 z-[1050] opacity-90 hover:opacity-100 transition-all duration-300 pointer-events-auto">
+                <div class="bg-white/90 backdrop-blur-xl shadow-[0_10px_40px_rgba(0,0,0,0.15)] rounded-full px-6 py-3 flex items-center gap-8 border border-slate-200">
+                    <button onclick="prevSlide(3)" id="btn-prev-3" class="w-12 h-12 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-100 disabled:opacity-20 transition-colors"><i class="fas fa-chevron-left text-lg"></i></button>
+                    <div class="text-slate-500 font-medium min-w-[4rem] text-center"><span id="slide3-counter" class="text-slate-800 font-medium text-lg">0 / 0</span></div>
+                    <button onclick="nextSlide(3)" id="btn-next-3" class="w-12 h-12 rounded-full bg-sky-50 text-sky-600 flex items-center justify-center hover:bg-sky-50 hover:text-white disabled:opacity-20 transition-colors"><i class="fas fa-chevron-right text-lg"></i></button>
                 </div>
             </div>
         </div>
@@ -777,6 +866,9 @@
                         <button type="button" onclick="selectAdminTab('evals_2')" id="sidebar-tab-evals_2" class="admin-sidebar-btn flex-shrink-0 px-4 py-2 rounded-xl text-xs md:text-sm font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 flex items-center transition-all shadow-sm">
                             <i class="fas fa-laptop-code mr-1.5"></i> องค์ประกอบที่ 2
                         </button>
+                        <button type="button" onclick="selectAdminTab('evals_3')" id="sidebar-tab-evals_3" class="round3-only admin-sidebar-btn flex-shrink-0 px-4 py-2 rounded-xl text-xs md:text-sm font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 flex items-center transition-all shadow-sm">
+                            <i class="fas fa-people-group mr-1.5"></i> ด้านสังคม
+                        </button>
                     </div>
 
                     <!-- 3. ส่วนปุ่มจัดการ (ขวา) -->
@@ -827,6 +919,7 @@
                         <option value="portfolio">portfolio</option>
                         <option value="evals_1">evals_1</option>
                         <option value="evals_2">evals_2</option>
+                        <option value="evals_3">evals_3</option>
                     </select>
 
                     <div id="select-item-container" class="mb-4 admin-form-group">
@@ -1120,6 +1213,8 @@
         // เลือกรอบประเมินจากลิงก์: ?round=3 หรือ /round3/ (ค่าเริ่มต้น = รอบ 2 ใช้ตารางเดิม)
         const ROUND = (new URLSearchParams(location.search).get('round') || (location.pathname.match(/round(\d+)/) || [])[1] || '2');
         const TB = n => ROUND === '2' ? n : `r${ROUND}_${n}`;
+        if (ROUND === '2') document.write('<style>.round3-only{display:none!important}</style>');
+        else document.addEventListener('DOMContentLoaded', () => { const g = document.getElementById('comp-grid'); if (g) { g.classList.replace('max-w-4xl','max-w-6xl'); g.classList.add('lg:grid-cols-3'); g.classList.replace('gap-8','gap-6'); } });
         if (ROUND !== '2') document.title = document.title.replace('ครูผู้ช่วย', `ครูผู้ช่วย ครั้งที่ ${ROUND}`);
         document.addEventListener('DOMContentLoaded', () => { const el = document.getElementById('home-eval-round'); if (el && ROUND !== '2') el.textContent = `ครั้งที่ ${ROUND}`; });
         // กำหนดการเชื่อมต่อกับ Supabase
@@ -1128,8 +1223,8 @@
         const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJxdGl1YWlpbXl6dWF5Y3RncndrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk3ODA1NjUsImV4cCI6MjEwNTM1NjU2NX0.26zCCI0Og1Gv4qK18I_Jq8VGHE2hRhXiuWnGEe5h4uA';
         const supabaseClient = createClient(supabaseUrl, supabaseKey);
 
-        let db = { evals_1: [], evals_2: [], workload: [], portfolio: [], settings: {} };
-        let currentSlide = { 1: 0, 2: 0 }; 
+        let db = { evals_1: [], evals_2: [], evals_3: [], workload: [], portfolio: [], settings: {} };
+        let currentSlide = { 1: 0, 2: 0, 3: 0 }; 
 
         // เก็บ cache ลง localStorage แบบปลอดภัย: ถ้าข้อมูลใหญ่เกินโควต้าของเบราว์เซอร์ (เช่น
         // คำอธิบายรายการประเมินที่มีรูปภาพฝังอยู่เยอะ) จะแค่ข้ามการ cache ไป ไม่ทำให้โค้ดส่วนอื่น
@@ -1258,8 +1353,8 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
             if (side === 1) {
                 const subtitleEl = document.getElementById('slide1-subtitle');
                 sourceText = (subtitleEl && subtitleEl.innerText.trim() !== '') ? subtitleEl.innerText : document.getElementById('slide1-title').innerText;
-            } else if (side === 2) {
-                const titleEl = document.getElementById('slide2-title');
+            } else {
+                const titleEl = document.getElementById(`slide${side}-title`);
                 sourceText = titleEl ? titleEl.innerText : '';
             }
 
@@ -1305,7 +1400,7 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
             
             const footer = document.getElementById('global-footer');
             if(footer) {
-                if(pageNumber === 1 || pageNumber === 5 || pageNumber === 6) {
+                if(pageNumber === 1 || pageNumber === 5 || pageNumber === 6 || pageNumber === 9) {
                     footer.style.display = 'none';
                 } else {
                     footer.style.display = 'block';
@@ -1332,6 +1427,8 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
                 window.jumpToSlide(1, 0);
             } else if(pageNumber === 6 && typeof window.jumpToSlide === 'function') {
                 window.jumpToSlide(2, 0);
+            } else if(pageNumber === 9 && typeof window.jumpToSlide === 'function') {
+                window.jumpToSlide(3, 0);
             }
             
             nav.classList.remove('expanded');
@@ -2086,9 +2183,10 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
             });
 
             const evalTask = Promise.all([
-                supabaseClient.from(TB('eval_items')).select(`*, eval_criteria:${TB('eval_criteria')}(name), eval_sections:${TB('eval_sections')}(name)`).neq('section_id', 3).order('section_id').order('criteria_id').order('sort_order'),
-                supabaseClient.from(TB('eval_items')).select(`*, eval_criteria:${TB('eval_criteria')}(name), eval_sections:${TB('eval_sections')}(name)`).eq('section_id', 3).order('criteria_id').order('sort_order')
-            ]).then(([{ data: e1Raw, error: err4_1 }, { data: e2Raw, error: err4_2 }]) => {
+                supabaseClient.from(TB('eval_items')).select(`*, eval_criteria:${TB('eval_criteria')}(name), eval_sections:${TB('eval_sections')}(name)`).not('section_id', 'in', '(3,5)').order('section_id').order('criteria_id').order('sort_order'),
+                supabaseClient.from(TB('eval_items')).select(`*, eval_criteria:${TB('eval_criteria')}(name), eval_sections:${TB('eval_sections')}(name)`).eq('section_id', 3).order('criteria_id').order('sort_order'),
+                supabaseClient.from(TB('eval_items')).select(`*, eval_criteria:${TB('eval_criteria')}(name), eval_sections:${TB('eval_sections')}(name)`).eq('section_id', 5).order('criteria_id').order('sort_order')
+            ]).then(([{ data: e1Raw, error: err4_1 }, { data: e2Raw, error: err4_2 }, { data: e3Raw }]) => {
                 if (err4_1) console.error("Error Evals (1):", err4_1);
                 if (err4_2) console.error("Error Evals (2):", err4_2);
                 if (err4_1 || err4_2) throw new Error("Database Fetch Error (evals)");
@@ -2120,6 +2218,13 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
 
                 db.evals_1 = e1;
                 db.evals_2 = e2;
+                db.evals_3 = (e3Raw || []).map(row => ({
+                    'ID': row.item_uid,
+                    'หัวข้อ': row.eval_sections ? row.eval_sections.name : '',
+                    'รายการประเมิน': row.eval_criteria ? row.eval_criteria.name : '',
+                    'หัวข้อย่อย': row.subtopic || null,
+                    'คำอธิบาย': row.description || ''
+                }));
                 evalOk = true;
                 window.renderAllPages();
             });
@@ -2152,6 +2257,10 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
                 const secs = [...new Set((db.evals_1 || []).map(x => x['หัวข้อ']).filter(Boolean))];
                 const el = document.getElementById('comp1-desc');
                 if (el && secs.length) el.innerHTML = `<div class="text-sm font-medium text-slate-500 mb-2">ประกอบด้วย ${secs.length} ด้าน</div><ol class="space-y-1.5">` + secs.map((t,i) => `<li class="flex gap-2 leading-snug"><span class="shrink-0 w-6 h-6 mt-0.5 rounded-full bg-brand-50 text-brand-600 text-sm font-semibold flex items-center justify-center">${i+1}</span><span>${t.replace(/^\d+\.\s*/, '').replace(/</g,'&lt;')}</span></li>`).join('') + '</ol>';
+                const cnt = arr => new Set((arr || []).map(x => x['รายการประเมิน']).filter(Boolean)).size;
+                const sub = n => `<div class="text-sm font-medium text-slate-500 mb-2">ประกอบด้วย ${n} รายการประเมิน</div>`;
+                const d2 = document.getElementById('comp2-desc'); if (d2 && cnt(db.evals_2)) d2.innerHTML = sub(cnt(db.evals_2)) + 'วินัย ความรับผิดชอบ การทำงานร่วมกับผู้อื่น และการเป็นแบบอย่างที่ดี';
+                const d3 = document.getElementById('comp3-desc'); if (d3) d3.innerHTML = cnt(db.evals_3) ? sub(cnt(db.evals_3)) + 'การมีส่วนร่วมและการทำงานร่วมกับชุมชนและสังคม' : '<span class="text-slate-400">ยังไม่มีข้อมูล (เพิ่มได้ที่หน้าแอดมิน)</span>';
             } catch (e) { console.warn(e); }
             ['home-name','prof-name'].forEach(id => { if(document.getElementById(id)) document.getElementById(id).innerText = db.settings.Name || 'นายจิตรภาณุ ศรีหวัง (เก่ง)';});
             if(document.getElementById('prof-dob')) document.getElementById('prof-dob').innerText = db.settings.Dob || '30 กรกฎาคม 2543';
@@ -2305,9 +2414,11 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
 
             window.renderSubtopicButtons(1);
             window.renderSubtopicButtons(2);
+            window.renderSubtopicButtons(3);
 
             window.renderSlideDisplay(1);
             window.renderSlideDisplay(2);
+            window.renderSlideDisplay(3);
             loadPresentationFontSettings();
         };
 
@@ -2315,7 +2426,7 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
             const container = document.getElementById(`subtopics-container-${side}`);
             if(!container) return;
             container.innerHTML = '';
-            const dataArr = side === 1 ? db.evals_1 : db.evals_2;
+            const dataArr = (db['evals_'+side] || []);
             if(!dataArr || dataArr.length === 0) return;
 
             dataArr.forEach((item, index) => {
@@ -2360,7 +2471,7 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
 
         window.renderSlideDisplay = function(side) {
             try {
-                const dataArr = side === 1 ? db.evals_1 : db.evals_2;
+                const dataArr = (db['evals_'+side] || []);
                 const idx = currentSlide[side] || 0;
                 const data = dataArr[idx];
                 
@@ -2435,7 +2546,7 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
             } 
         };
         window.nextSlide = function(side) { 
-            const dataArr = side === 1 ? db.evals_1 : db.evals_2; 
+            const dataArr = (db['evals_'+side] || []); 
             if (currentSlide[side] < dataArr.length - 1) { 
                 currentSlide[side]++; 
                 window.jumpToSlide(side, currentSlide[side]);
@@ -2455,7 +2566,8 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
                 'workload': 'จัดการภาระงาน',
                 'portfolio': 'จัดการผลงาน',
                 'evals_1': 'จัดการองค์ประกอบที่ 1 ด้านวิชาชีพ',
-                'evals_2': 'จัดการองค์ประกอบที่ 2 ด้านคุณลักษณะส่วนบุคคล'
+                'evals_2': 'จัดการองค์ประกอบที่ 2 ด้านคุณลักษณะส่วนบุคคล',
+                'evals_3': 'จัดการด้านสังคม'
             };
             document.getElementById('admin-section-title').innerText = titleMap[sectionVal] || 'จัดการระบบ';
 
@@ -2468,7 +2580,7 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
             const mode = document.getElementById('admin-mode').value;
             
             const topToolbar = document.getElementById('global-toolbar-container');
-            if(sec === 'evals_1' || sec === 'evals_2') {
+            if(/^evals_/.test(sec)) {
                 if(topToolbar) topToolbar.classList.remove('hidden');
             } else {
                 if(topToolbar) topToolbar.classList.add('hidden');
@@ -2640,7 +2752,7 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
                     window.changeAdminSection();
                     return;
                 }
-                if(sec === 'evals_1' || sec === 'evals_2') {
+                if(/^evals_/.test(sec)) {
                     document.getElementById('ev-f-subtitle').value = '';
                     if(tinymce.get('ev-f-desc')) tinymce.get('ev-f-desc').setContent('');
                     else document.getElementById('ev-f-desc').innerHTML = '';
@@ -2662,7 +2774,7 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
             }
 
             // โหมดแก้ไขรายการเดิม: กลับไปแสดงช่องอัตโนมัติตามปกติ ซ่อน dropdown เลือกรายการประเมิน
-            if(sec === 'evals_1' || sec === 'evals_2') {
+            if(/^evals_/.test(sec)) {
                 document.getElementById('ev-f-cat-title-container').classList.remove('hidden');
                 document.getElementById('ev-f-criteria-container').classList.add('hidden');
             }
@@ -2733,7 +2845,7 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
             let q = supabaseClient
                 .from(TB('eval_criteria'))
                 .select(`id, name, section_id, eval_sections:${TB('eval_sections')}(name)`);
-            q = sec === 'evals_1' ? q.neq('section_id', 3) : q.eq('section_id', 3);
+            q = sec === 'evals_1' ? q.not('section_id', 'in', '(3,5)') : q.eq('section_id', sec === 'evals_3' ? 5 : 3);
             const { data, error } = await q
                 .order('section_id')
                 .order('sort_order');
