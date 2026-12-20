@@ -1046,6 +1046,11 @@
 
     <!-- Scripts -->
     <script>
+        // เลือกรอบประเมินจากลิงก์: ?round=3 หรือ /round3/ (ค่าเริ่มต้น = รอบ 2 ใช้ตารางเดิม)
+        const ROUND = (new URLSearchParams(location.search).get('round') || (location.pathname.match(/round(\d+)/) || [])[1] || '2');
+        const TB = n => ROUND === '2' ? n : `r${ROUND}_${n}`;
+        if (ROUND !== '2') document.title = document.title.replace('ครูผู้ช่วย', `ครูผู้ช่วย ครั้งที่ ${ROUND}`);
+        document.addEventListener('DOMContentLoaded', () => { const el = document.getElementById('home-eval-round'); if (el && ROUND !== '2') el.textContent = `ครั้งที่ ${ROUND}`; });
         // กำหนดการเชื่อมต่อกับ Supabase
         const { createClient } = supabase;
         const supabaseUrl = 'https://rqtiuaiimyzuayctgrwk.supabase.co';
@@ -1063,7 +1068,7 @@
             _open() {
                 if (this._dbPromise) return this._dbPromise;
                 this._dbPromise = new Promise((resolve, reject) => {
-                    const req = indexedDB.open('krutest_cache_db_v2', 1);
+                    const req = indexedDB.open(ROUND === '2' ? 'krutest_cache_db_v2' : `krutest_cache_db_r${ROUND}`, 1);
                     req.onupgradeneeded = () => { req.result.createObjectStore('kv'); };
                     req.onsuccess = () => resolve(req.result);
                     req.onerror = () => reject(req.error);
@@ -1274,7 +1279,7 @@ window.loginAdmin = async function() {
             const roundVal = document.getElementById('admin-eval-round').value;
 
             try {
-                const { error } = await supabaseClient.from('settings').upsert({ key: 'EvalRound', value: roundVal, updated_at: new Date() }, { onConflict: 'key' });
+                const { error } = await supabaseClient.from(TB('settings')).upsert({ key: 'EvalRound', value: roundVal, updated_at: new Date() }, { onConflict: 'key' });
                 if(!error) {
                     window.showToast("บันทึกรอบการประเมินสำเร็จ!");
                     db.settings.EvalRound = roundVal;
@@ -1323,7 +1328,7 @@ window.loginAdmin = async function() {
                     { key: 'PresSubtitleSize', value: subtitleSize, updated_at: new Date() },
                     { key: 'PresFontWeight', value: fontWeight, updated_at: new Date() }
                 ];
-                const { error } = await supabaseClient.from('settings').upsert(updates, { onConflict: 'key' });
+                const { error } = await supabaseClient.from(TB('settings')).upsert(updates, { onConflict: 'key' });
                 
                 if(!error) {
                     window.showToast("บันทึกการตั้งค่าฟอนต์หัวข้อสำเร็จ!");
@@ -1371,7 +1376,7 @@ window.loginAdmin = async function() {
                     { key: 'WorkloadTerm', value: term, updated_at: new Date() },
                     { key: 'WorkloadSummary', value: summary, updated_at: new Date() }
                 ];
-                const { error } = await supabaseClient.from('settings').upsert(updates, { onConflict: 'key' });
+                const { error } = await supabaseClient.from(TB('settings')).upsert(updates, { onConflict: 'key' });
                 
                 if(!error) {
                     window.showToast("บันทึกหัวข้อภาคเรียนสำเร็จ!");
@@ -1435,11 +1440,11 @@ window.loginAdmin = async function() {
                 };
 
                 if(id) {
-                    const { error } = await supabaseClient.from('workload').update(saveObj).eq('id', id);
+                    const { error } = await supabaseClient.from(TB('workload')).update(saveObj).eq('id', id);
                     if(error) throw error;
                 } else {
                     saveObj.id = crypto.randomUUID(); 
-                    const { error } = await supabaseClient.from('workload').insert([saveObj]);
+                    const { error } = await supabaseClient.from(TB('workload')).insert([saveObj]);
                     if(error) throw error;
                 }
                 
@@ -1454,7 +1459,7 @@ window.loginAdmin = async function() {
         window.deleteWorkloadItem = async function(id) {
             if(!confirm("คุณต้องการลบรายการนี้ใช่หรือไม่?")) return;
             try {
-                const { error } = await supabaseClient.from('workload').delete().eq('id', id);
+                const { error } = await supabaseClient.from(TB('workload')).delete().eq('id', id);
                 if(!error) {
                     window.showToast("ลบรายการสำเร็จ!");
                     window.syncData(true);
@@ -1919,9 +1924,9 @@ window.loginAdmin = async function() {
             let lightOk = false, evalOk = false;
 
             const lightTask = Promise.all([
-                supabaseClient.from('settings').select('*'),
-                supabaseClient.from('workload').select('*').order('id', { ascending: true }),
-                supabaseClient.from('portfolio').select('*').order('id', { ascending: true })
+                supabaseClient.from(TB('settings')).select('*'),
+                supabaseClient.from(TB('workload')).select('*').order('id', { ascending: true }),
+                supabaseClient.from(TB('portfolio')).select('*').order('id', { ascending: true })
             ]).then(([{ data: setRaw, error: err1 }, { data: wlRaw, error: err2 }, { data: pfRaw, error: err3 }]) => {
                 if (err1) console.error("Error Settings:", err1);
                 if (err2) console.error("Error Workload:", err2);
@@ -1955,8 +1960,8 @@ window.loginAdmin = async function() {
             });
 
             const evalTask = Promise.all([
-                supabaseClient.from('eval_items').select(`*, eval_criteria(name), eval_sections(name)`).in('section_id', [1, 2]).order('section_id').order('criteria_id').order('sort_order'),
-                supabaseClient.from('eval_items').select(`*, eval_criteria(name), eval_sections(name)`).eq('section_id', 3).order('criteria_id').order('sort_order')
+                supabaseClient.from(TB('eval_items')).select(`*, eval_criteria:${TB('eval_criteria')}(name), eval_sections:${TB('eval_sections')}(name)`).neq('section_id', 3).order('section_id').order('criteria_id').order('sort_order'),
+                supabaseClient.from(TB('eval_items')).select(`*, eval_criteria:${TB('eval_criteria')}(name), eval_sections:${TB('eval_sections')}(name)`).eq('section_id', 3).order('criteria_id').order('sort_order')
             ]).then(([{ data: e1Raw, error: err4_1 }, { data: e2Raw, error: err4_2 }]) => {
                 if (err4_1) console.error("Error Evals (1):", err4_1);
                 if (err4_2) console.error("Error Evals (2):", err4_2);
@@ -2592,11 +2597,12 @@ window.loginAdmin = async function() {
             const select = document.getElementById('ev-f-criteria-select');
             select.innerHTML = '<option value="">กำลังโหลด...</option>';
 
-            const sectionIds = sec === 'evals_1' ? [1, 2] : [3];
-            const { data, error } = await supabaseClient
-                .from('eval_criteria')
-                .select('id, name, section_id, eval_sections(name)')
-                .in('section_id', sectionIds)
+            // องค์ประกอบ 2 = section 3, องค์ประกอบ 1 = ด้านอื่นทั้งหมด (เพิ่มด้านใหม่ได้โดยไม่ต้องแก้โค้ด)
+            let q = supabaseClient
+                .from(TB('eval_criteria'))
+                .select(`id, name, section_id, eval_sections:${TB('eval_sections')}(name)`);
+            q = sec === 'evals_1' ? q.neq('section_id', 3) : q.eq('section_id', 3);
+            const { data, error } = await q
                 .order('section_id')
                 .order('sort_order');
 
@@ -2645,7 +2651,7 @@ window.loginAdmin = async function() {
             };
             
             try {
-                const { error } = await supabaseClient.from('eval_items').update(dataToSave).eq('item_uid', id);
+                const { error } = await supabaseClient.from(TB('eval_items')).update(dataToSave).eq('item_uid', id);
                 if(!error) {
                     window.showToast(`บันทึกข้อ ID: ${id} สำเร็จ!`);
                     window.syncData(true);
@@ -2670,7 +2676,7 @@ window.loginAdmin = async function() {
                         description: editorContent
                     };
 
-                    await supabaseClient.from('eval_items').update(dataToSave).eq('item_uid', id);
+                    await supabaseClient.from(TB('eval_items')).update(dataToSave).eq('item_uid', id);
                 }
                 window.showToast("บันทึกข้อมูลทุกหัวข้อสำเร็จ!");
                 window.syncData(true);
@@ -2715,7 +2721,7 @@ window.loginAdmin = async function() {
                             updates.push({ key: 'Orbit' + (index + 1), value: input.value.trim(), updated_at: new Date() });
                         });
 
-                        const { error } = await supabaseClient.from('settings').upsert(updates, { onConflict: 'key' });
+                        const { error } = await supabaseClient.from(TB('settings')).upsert(updates, { onConflict: 'key' });
                         if(error) throw error;
 
                     } else if (sec === 'portfolio') {
@@ -2729,10 +2735,10 @@ window.loginAdmin = async function() {
                         };
                         
                         if(id) {
-                            const { error } = await supabaseClient.from('portfolio').update(saveObj).eq('id', id);
+                            const { error } = await supabaseClient.from(TB('portfolio')).update(saveObj).eq('id', id);
                             if(error) throw error;
                         } else {
-                            const { error } = await supabaseClient.from('portfolio').insert([saveObj]);
+                            const { error } = await supabaseClient.from(TB('portfolio')).insert([saveObj]);
                             if(error) throw error;
                         }
                     } else { // evals_1, evals_2
@@ -2745,7 +2751,7 @@ window.loginAdmin = async function() {
                         };
 
                         if(rawMode === 'edit' && id) {
-                            const { error } = await supabaseClient.from('eval_items').update(saveObj).eq('item_uid', id);
+                            const { error } = await supabaseClient.from(TB('eval_items')).update(saveObj).eq('item_uid', id);
                             if(error) throw error;
                         } else {
                             const criteriaSelect = document.getElementById('ev-f-criteria-select');
@@ -2759,7 +2765,7 @@ window.loginAdmin = async function() {
                             saveObj.criteria_id = Number(criteriaId);
                             saveObj.section_id = Number(selectedOption.getAttribute('data-section-id'));
                             saveObj.source_sheet = sec;
-                            const { error } = await supabaseClient.from('eval_items').insert([saveObj]);
+                            const { error } = await supabaseClient.from(TB('eval_items')).insert([saveObj]);
                             if(error) throw error;
                         }
                     }
