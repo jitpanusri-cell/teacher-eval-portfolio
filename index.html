@@ -1202,7 +1202,19 @@
         });
 
         
-window.loginAdmin = async function() {
+supabaseClient.auth.onAuthStateChange(async (event) => {
+            if (event !== 'PASSWORD_RECOVERY') return;
+            setTimeout(async () => {
+                const p1 = prompt("ตั้งรหัสผ่านแอดมินใหม่ (อย่างน้อย 8 ตัว):");
+                if (!p1) return;
+                const p2 = prompt("พิมพ์รหัสผ่านใหม่อีกครั้ง:");
+                if (p1 !== p2) { alert("รหัสสองครั้งไม่ตรงกัน ลองกดลิงก์ในอีเมลใหม่อีกครั้ง"); return; }
+                const { error } = await supabaseClient.auth.updateUser({ password: p1 });
+                if (error) alert("ตั้งรหัสไม่สำเร็จ: " + error.message);
+                else { alert("ตั้งรหัสผ่านใหม่สำเร็จ"); history.replaceState(null, '', location.pathname + location.search); window.goToPage(8); }
+            }, 800);
+        });
+        window.loginAdmin = async function() {
             const { data } = await supabaseClient.auth.getSession();
             if (data && data.session) {
                 window.goToPage(8);
@@ -1210,8 +1222,14 @@ window.loginAdmin = async function() {
             }
             const email = prompt("กรุณากรอกอีเมลผู้ดูแลระบบ:", "jitpanu.kengg@gmail.com");
             if (!email) return;
-            const pass = prompt("กรุณากรอกรหัสผ่าน:");
+            const pass = prompt("กรุณากรอกรหัสผ่าน:\n(ลืมรหัสผ่าน? พิมพ์คำว่า ลืม แล้วกด OK)");
             if (!pass) return;
+            if (pass.trim() === 'ลืม') {
+                const { error: rErr } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname + location.search });
+                if (rErr) window.showToast("ส่งลิงก์ไม่สำเร็จ: " + rErr.message, "error");
+                else alert("ส่งลิงก์ตั้งรหัสผ่านใหม่ไปที่ " + email + " แล้ว\nเปิดอีเมล กดลิงก์ แล้วเว็บจะให้ตั้งรหัสใหม่");
+                return;
+            }
 
             window.showToast("กำลังเข้าสู่ระบบ...", "success");
             const { error } = await supabaseClient.auth.signInWithPassword({ email: email, password: pass });
