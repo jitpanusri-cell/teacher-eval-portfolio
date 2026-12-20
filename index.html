@@ -304,7 +304,7 @@
         .rs-side > * { font-size: 1.6rem; font-weight: 600; color: #94a3b8; text-decoration: none; display: inline-block;
             transform: scale(var(--mag, 1)); transform-origin: 50% 85%; margin: 0 calc((var(--mag, 1) - 1) * 2.4em); transition: transform .18s ease-out, margin .18s ease-out, color .2s; }
         .rs-side > a:hover { color: #16a34a; }
-        .rs-side > .off { color: #d5dde7; cursor: not-allowed; }
+        .rs-side > .off { color: #c3ccd8; cursor: not-allowed; }
         @media (max-width: 640px) { .rs-side > * { font-size: 1rem; } .rs-side { gap: .6rem; } }
         @media (min-width: 1024px) {
             #page-1 h1 { font-size: clamp(3.5rem, min(4.3vw, 7.7vh), 5.7rem) !important; white-space: nowrap; }
@@ -425,7 +425,7 @@
         <!-- Page 1: Home -->
         <div id="page-1" class="page-section active w-full h-auto md:h-screen relative md:fixed inset-0 z-40 overflow-visible md:overflow-y-auto md:overflow-x-hidden" style="display: block; opacity: 1;">
             <div class="w-full h-auto md:min-h-full relative flex flex-col md:flex-row items-center py-10 px-6 md:px-16 md:py-10 max-w-screen-2xl mx-auto">
-                <div class="w-full md:w-[50%] z-20 space-y-2 md:space-y-3 text-left pl-0 md:pl-12 animate-on-load">
+                <div class="w-full md:w-[50%] relative z-20 space-y-2 md:space-y-3 text-left pl-0 md:pl-12 animate-on-load">
                     <div id="home-logos-row" class="flex items-center gap-2 mb-3 md:-mt-10">
                         <img id="home-logo-obec" src="" alt="โลโก้ สพฐ." class="hidden w-16 h-16 md:w-28 md:h-28 object-contain">
                         <img id="home-logo-school" src="" alt="โลโก้โรงเรียน" class="hidden w-16 h-16 md:w-28 md:h-28 object-contain">
@@ -3132,7 +3132,7 @@ addEventListener('resize', () => window.equalizeCompHeads());
 (function(){ function fit(){ const c = document.getElementById('hero-col'), st = document.getElementById('hero-stage'); if (!c || !st) return;
   const H = c.clientHeight, W = c.clientWidth;
   const p = Math.round(Math.min(170, Math.max(90, H * .145))), cs = Math.round(Math.min(420, Math.max(220, H * .34)));
-  const r1 = cs / 2 + p / 2 + 14, r4 = Math.max(r1 + 3 * p * .8, Math.min(H * .56, W * .62));
+  const r1 = cs / 2 + p / 2 + 14, r4 = Math.max(r1 + 3 * p * .8, Math.min(H * .56, W * .54));
   st.style.setProperty('--pSize', p + 'px'); st.style.setProperty('--cSize', cs + 'px');
   [0, 1, 2, 3].forEach(i => st.style.setProperty(`--r${i + 1}`, Math.round(r1 + (r4 - r1) * i / 3) + 'px')); }
   addEventListener('resize', fit); document.addEventListener('DOMContentLoaded', fit); setTimeout(fit, 300); })();
