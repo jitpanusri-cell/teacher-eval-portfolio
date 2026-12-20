@@ -558,27 +558,27 @@
                 <p class="text-slate-600 text-xl">คลิกเพื่อดูรายละเอียดการประเมินในแต่ละด้าน</p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto w-full">
-                <button onclick="goToPage(5)" class="premium-card group relative p-0 overflow-hidden text-left border border-slate-100 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-500/10 transition-all duration-300" data-aos="fade-right">
-                    <div class="h-48 bg-slate-100 relative overflow-hidden flex items-center justify-center">
+                <button onclick="goToPage(5)" class="premium-card group relative p-0 flex flex-col justify-start h-full overflow-hidden text-left border border-slate-100 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-500/10 transition-all duration-300" data-aos="fade-right">
+                    <div class="h-48 w-full shrink-0 bg-slate-100 relative overflow-hidden flex items-center justify-center">
                         <div class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent opacity-40 group-hover:opacity-60 group-hover:scale-105 transition-all duration-700"></div>
                         <div class="w-16 h-16 bg-white rounded-full shadow-lg flex items-center justify-center text-brand-500 text-3xl z-10 group-hover:scale-110 transition-transform"><i class="fas fa-user-shield"></i></div>
                     </div>
-                    <div class="p-8 bg-white/80">
+                    <div class="p-8 bg-white/80 w-full flex-grow">
                         <span class="text-sm font-medium text-brand-600 uppercase tracking-widest mb-2 block">องค์ประกอบที่ 1</span>
                         <h3 class="text-3xl font-semibold text-slate-800 mb-2 group-hover:text-brand-600 transition-colors">ด้านวิชาชีพ</h3>
                         <div id="comp1-desc" class="text-slate-600 text-lg">การจัดการเรียนรู้ การส่งเสริมและสนับสนุนการจัดการเรียนรู้</div>
                     </div>
                 </button>
                 
-                <button onclick="goToPage(6)" class="premium-card group relative p-0 overflow-hidden text-left border border-slate-100 hover:-translate-y-1 hover:shadow-xl hover:shadow-amber-500/10 transition-all duration-300" data-aos="fade-left">
-                    <div class="h-48 bg-slate-100 relative overflow-hidden flex items-center justify-center">
+                <button onclick="goToPage(6)" class="premium-card group relative p-0 flex flex-col justify-start h-full overflow-hidden text-left border border-slate-100 hover:-translate-y-1 hover:shadow-xl hover:shadow-amber-500/10 transition-all duration-300" data-aos="fade-left">
+                    <div class="h-48 w-full shrink-0 bg-slate-100 relative overflow-hidden flex items-center justify-center">
                         <div class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent opacity-40 group-hover:opacity-60 group-hover:scale-105 transition-all duration-700"></div>
                         <div class="w-16 h-16 bg-white rounded-full shadow-lg flex items-center justify-center text-amber-500 text-3xl z-10 group-hover:scale-110 transition-transform"><i class="fas fa-laptop-code"></i></div>
                     </div>
-                    <div class="p-8 bg-white/80">
+                    <div class="p-8 bg-white/80 w-full flex-grow">
                         <span class="text-sm font-medium text-amber-500 uppercase tracking-widest mb-2 block">องค์ประกอบที่ 2</span>
                         <h3 class="text-3xl font-semibold text-slate-800 mb-2 group-hover:text-amber-500 transition-colors">ด้านคุณลักษณะส่วนบุคคล</h3>
-                        <p class="text-slate-600 text-lg line-clamp-2">วินัย คุณธรรม จริยธรรม จรรยาบรรณวิชาชีพ และการดำรงชีวิตตามหลักปรัชญาของเศรษฐกิจพอเพียง</p>
+                        <div class="text-slate-600 text-lg"><div class="text-sm font-medium text-slate-500 mb-2">ประกอบด้วย</div><ol class="space-y-1.5"><li class="flex gap-2 leading-snug"><span class="shrink-0 w-6 h-6 mt-0.5 rounded-full bg-amber-50 text-amber-600 text-sm font-semibold flex items-center justify-center">1</span><span>วินัย คุณธรรม จริยธรรม และจรรยาบรรณวิชาชีพ</span></li><li class="flex gap-2 leading-snug"><span class="shrink-0 w-6 h-6 mt-0.5 rounded-full bg-amber-50 text-amber-600 text-sm font-semibold flex items-center justify-center">2</span><span>การดำรงชีวิตตามหลักปรัชญาของเศรษฐกิจพอเพียง</span></li></ol></div>
                     </div>
                 </button>
             </div>
