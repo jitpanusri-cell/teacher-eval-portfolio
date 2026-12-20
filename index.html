@@ -283,7 +283,8 @@
         @keyframes fadeSoft { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
         .bg-blobs { background: #f8fafc !important; }
         .blob { display: none !important; }
-        #bg-lines { position:absolute; inset:0; width:100%; height:100%; }
+        #bg-lines { position:absolute; inset:0; width:100%; height:100%; transition: opacity .6s ease; }
+        body.on-home #bg-lines { opacity: .15; }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
         @media (max-width: 640px) {
             .page-nav { display: grid !important; grid-template-columns: 1fr 1fr; gap: .6rem !important; }
@@ -563,11 +564,11 @@
             </div>
             <div id="comp-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto w-full">
                 <button onclick="goToPage(5)" class="premium-card group relative p-0 flex flex-col justify-start h-full overflow-hidden text-left border border-slate-100 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-500/10 transition-all duration-300" data-aos="fade-right">
-                    <div class="h-48 w-full shrink-0 bg-slate-100 relative overflow-hidden flex items-center justify-center">
-                        <div class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent opacity-40 group-hover:opacity-60 group-hover:scale-105 transition-all duration-700"></div>
+                    <div class="h-32 w-full shrink-0 bg-gradient-to-br from-brand-50 via-white to-white relative overflow-hidden flex items-center px-8 border-b border-slate-100">
+                        
                         <div class="w-16 h-16 bg-white rounded-full shadow-lg flex items-center justify-center text-brand-500 text-3xl z-10 group-hover:scale-110 transition-transform"><i class="fas fa-user-shield"></i></div>
                     </div>
-                    <div class="p-8 bg-white/80 w-full flex-grow">
+                    <div class="p-7 bg-white w-full flex-grow">
                         <span class="text-sm font-medium text-brand-600 uppercase tracking-widest mb-2 block">องค์ประกอบที่ 1</span>
                         <h3 class="text-3xl font-semibold text-slate-800 mb-2 group-hover:text-brand-600 transition-colors">ด้านวิชาชีพ</h3>
                         <div id="comp1-desc" class="text-slate-600 text-lg">การจัดการเรียนรู้ การส่งเสริมและสนับสนุนการจัดการเรียนรู้</div>
@@ -575,22 +576,22 @@
                 </button>
                 
                 <button id="comp2-card" onclick="goToPage(6)" class="premium-card group relative p-0 flex flex-col justify-start h-full overflow-hidden text-left border border-slate-100 hover:-translate-y-1 hover:shadow-xl hover:shadow-amber-500/10 transition-all duration-300" data-aos="fade-left">
-                    <div class="h-48 w-full shrink-0 bg-slate-100 relative overflow-hidden flex items-center justify-center">
-                        <div class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent opacity-40 group-hover:opacity-60 group-hover:scale-105 transition-all duration-700"></div>
+                    <div class="h-32 w-full shrink-0 bg-gradient-to-br from-amber-50 via-white to-white relative overflow-hidden flex items-center px-8 border-b border-slate-100">
+                        
                         <div class="w-16 h-16 bg-white rounded-full shadow-lg flex items-center justify-center text-amber-500 text-3xl z-10 group-hover:scale-110 transition-transform"><i class="fas fa-laptop-code"></i></div>
                     </div>
-                    <div class="p-8 bg-white/80 w-full flex-grow">
+                    <div class="p-7 bg-white w-full flex-grow">
                         <span class="text-sm font-medium text-amber-500 uppercase tracking-widest mb-2 block" id="comp2-label">องค์ประกอบที่ 2</span>
                         <h3 class="text-3xl font-semibold text-slate-800 mb-2 group-hover:text-amber-500 transition-colors">ด้านคุณลักษณะส่วนบุคคล</h3>
                         <div id="comp2-desc" class="text-slate-600 text-lg">วินัย ความรับผิดชอบ การทำงานร่วมกับผู้อื่น และการเป็นแบบอย่างที่ดี</div>
                     </div>
                 </button>
                 <button id="comp3-card" onclick="goToPage(9)" class="round3-only premium-card group relative p-0 flex flex-col justify-start h-full overflow-hidden text-left border border-slate-100 hover:-translate-y-1 hover:shadow-xl hover:shadow-sky-500/10 transition-all duration-300">
-                    <div class="h-48 w-full shrink-0 bg-slate-100 relative overflow-hidden flex items-center justify-center">
-                        <div class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent opacity-40 group-hover:opacity-60 group-hover:scale-105 transition-all duration-700"></div>
+                    <div class="h-32 w-full shrink-0 bg-gradient-to-br from-sky-50 via-white to-white relative overflow-hidden flex items-center px-8 border-b border-slate-100">
+                        
                         <div class="w-16 h-16 bg-white rounded-full shadow-lg flex items-center justify-center text-sky-500 text-3xl z-10 group-hover:scale-110 transition-transform"><i class="fas fa-people-group"></i></div>
                     </div>
-                    <div class="p-8 bg-white/80 w-full flex-grow">
+                    <div class="p-7 bg-white w-full flex-grow">
                         <span class="text-sm font-medium text-sky-500 uppercase tracking-widest mb-2 block">องค์ประกอบที่ 2</span>
                         <h3 class="text-3xl font-semibold text-slate-800 mb-2 group-hover:text-sky-500 transition-colors">ด้านสังคม</h3>
                         <div id="comp3-desc" class="text-slate-600 text-lg">การมีส่วนร่วมและการทำงานร่วมกับชุมชนและสังคม</div>
@@ -1393,6 +1394,7 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
                 }, 30);
             }
             
+            document.body.classList.toggle('on-home', pageNumber === 1);
             const footer = document.getElementById('global-footer');
             if(footer) {
                 if(pageNumber === 1 || pageNumber === 5 || pageNumber === 6 || pageNumber === 9) {
@@ -2250,18 +2252,18 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
             // คำอธิบายการ์ดองค์ประกอบ 1 = รายชื่อด้านจากข้อมูลจริง
             try {
                 const strip = t => String(t).replace(/^[\d.]+\s*/, '').replace(/</g,'&lt;');
-                const listHtml = (head, arr, color) => `<div class="text-sm font-medium text-slate-500 mb-2">${head}</div><ol class="space-y-1.5">` + arr.map((t,i) => `<li class="flex gap-2 leading-snug"><span class="shrink-0 w-6 h-6 mt-0.5 rounded-full bg-${color}-50 text-${color}-600 text-sm font-semibold flex items-center justify-center">${i+1}</span><span>${strip(t)}</span></li>`).join('') + '</ol>';
+                const listHtml = (head, arr, color) => `<div class="flex flex-wrap gap-2 mb-3">${head.map(t => `<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-sm font-medium">${t}</span>`).join('')}</div><ol class="space-y-1.5">` + arr.map((t,i) => `<li class="flex gap-2 leading-snug"><span class="shrink-0 w-6 h-6 mt-0.5 rounded-full bg-${color}-50 text-${color}-600 text-sm font-semibold flex items-center justify-center">${i+1}</span><span>${strip(t)}</span></li>`).join('') + '</ol>';
                 const e1 = db.evals_1 || [], e2 = db.evals_2 || [], e3 = db.evals_3 || [];
                 const secs = [...new Set(e1.map(x => x['หัวข้อ']).filter(Boolean))];
                 const d1 = document.getElementById('comp1-desc');
-                if (d1 && secs.length) d1.innerHTML = listHtml(`${secs.length} หัวข้อ · ${e1.length} รายการประเมิน`, secs, 'brand');
+                if (d1 && secs.length) d1.innerHTML = listHtml([`${secs.length} หัวข้อ`, `${e1.length} รายการประเมิน`], secs, 'brand');
                 const h2 = ['การมีวินัย คุณธรรม จริยธรรม และจรรยาบรรณวิชาชีพ'];
                 if (e2.some(x => /^2\./.test(x['รายการประเมิน'] || ''))) h2.push('การพัฒนาตนเอง');
                 const d2 = document.getElementById('comp2-desc');
-                if (d2 && e2.length) d2.innerHTML = listHtml(`${h2.length} หัวข้อ · ${e2.length} รายการประเมิน`, h2, 'amber');
+                if (d2 && e2.length) d2.innerHTML = listHtml([`${h2.length} หัวข้อ`, `${e2.length} รายการประเมิน`], h2, 'amber');
                 const c3 = [...new Set(e3.map(x => x['รายการประเมิน']).filter(Boolean))];
                 const d3 = document.getElementById('comp3-desc');
-                if (d3) d3.innerHTML = e3.length ? listHtml(`${c3.length} หัวข้อ · ${e3.length} รายการประเมิน`, c3, 'sky') : '<span class="text-slate-400">ยังไม่มีข้อมูล</span>';
+                if (d3) d3.innerHTML = e3.length ? listHtml([`${c3.length} หัวข้อ`, `${e3.length} รายการประเมิน`], c3, 'sky') : '<span class="text-slate-400">ยังไม่มีข้อมูล</span>';
             } catch (e) { console.warn(e); }
             ['home-name','prof-name'].forEach(id => { if(document.getElementById(id)) document.getElementById(id).innerText = db.settings.Name || 'นายจิตรภาณุ ศรีหวัง (เก่ง)';});
             if(document.getElementById('prof-dob')) document.getElementById('prof-dob').innerText = db.settings.Dob || '30 กรกฎาคม 2543';
