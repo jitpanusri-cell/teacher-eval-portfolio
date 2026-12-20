@@ -16,8 +16,8 @@
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Sarabun (เนื้อหา) + IBM Plex Sans Thai (หัวข้อ) -->
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Kanit, Sarabun, Prompt, Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -35,7 +35,7 @@
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: { sans: ['Sarabun', 'sans-serif'], head: ['"IBM Plex Sans Thai"', 'sans-serif'] },
+                    fontFamily: { sans: ['Kanit', 'sans-serif'] },
                     colors: {
                         brand: {
                             50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0',
@@ -55,9 +55,7 @@
         body { 
             background-color: #f8fafc;
             scroll-behavior: smooth; 
-            font-family: 'Sarabun', sans-serif;
-            font-size: 17px; line-height: 1.65; color: #1e293b;
-            -webkit-font-smoothing: antialiased;
+            font-family: 'Kanit', sans-serif;
         }
 
         .bg-blobs {
@@ -269,9 +267,6 @@
         }
 
         /* ===== โฉมใหม่ 2026: ฟอนต์ 2 ตระกูล, การ์ดเรียบ, เงาบาง ===== */
-        h1,h2,h3,h4,h5,h6,nav,button,.font-head,label,th { font-family: 'IBM Plex Sans Thai', sans-serif; letter-spacing: -0.01em; }
-        [style*="Kanit"],[style*="Prompt"],[style*="Inter"] { font-family: 'IBM Plex Sans Thai', sans-serif !important; }
-        .desc-content, .desc-content p, .desc-content li { line-height: 1.75; }
         .premium-card {
             background: #fff !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
             border-radius: 1.25rem !important; border: 1px solid #e2e8f0;
@@ -835,8 +830,9 @@
                                 <div>
                                     <label class="text-xs font-medium text-slate-600 block mb-1">เลือกชุดฟอนต์</label>
                                     <select id="admin-font-family" class="w-full bg-white border border-slate-300 rounded-lg p-2 text-xs outline-none focus:border-brand-500" onchange="updatePresentationFontSettings()">
-                                        <option value="'IBM Plex Sans Thai', sans-serif">IBM Plex Sans Thai</option>
+                                        <option value="'Kanit', sans-serif">Kanit</option>
                                         <option value="'Sarabun', sans-serif">Sarabun (สารบรรณ)</option>
+                                        <option value="'Prompt', sans-serif">Prompt (พร้อมต์)</option>
                                                                                 <option value="'Inter', sans-serif">Inter (อินเตอร์)</option>
                                     </select>
                                 </div>
@@ -1396,7 +1392,7 @@ window.loginAdmin = async function() {
         };
 
         function loadPresentationFontSettings() {
-            let fFam = (db.settings.PresFontFamily || "'Sarabun', sans-serif").replace(/'(Kanit|Prompt)'/,"'IBM Plex Sans Thai'");
+            let fFam = db.settings.PresFontFamily || "'Kanit', sans-serif";
             let tSize = db.settings.PresTitleSize || "26px";
             let subSize = db.settings.PresSubtitleSize || "22px";
             let fWeight = db.settings.PresFontWeight || "700";
@@ -1546,7 +1542,7 @@ window.loginAdmin = async function() {
                 const t = l.trim();
                 if (t.startsWith('#')) {
                     flush(); n++;
-                    html += `<div style="display: flex; align-items: center; gap: 0.75rem; margin: 1.5rem 0 0.5rem 0;"><span style="display: inline-flex; align-items: center; justify-content: center; width: 2.2rem; height: 2.2rem; background: #dcfce7; color: #15803d; border-radius: 50%; font-size: 1rem; font-weight: bold;">✦</span><h4 style="margin: 0; font-size: 1.35rem; font-weight: bold; color: #166534; font-family: 'IBM Plex Sans Thai', sans-serif;"><span style="font-size: 18pt;">${n})&nbsp; ${esc(t.replace(/^#+\s*/, ''))}</span></h4></div>`;
+                    html += `<div style="display: flex; align-items: center; gap: 0.75rem; margin: 1.5rem 0 0.5rem 0;"><span style="display: inline-flex; align-items: center; justify-content: center; width: 2.2rem; height: 2.2rem; background: #dcfce7; color: #15803d; border-radius: 50%; font-size: 1rem; font-weight: bold;">✦</span><h4 style="margin: 0; font-size: 1.35rem; font-weight: bold; color: #166534; font-family: 'Kanit', sans-serif;"><span style="font-size: 18pt;">${n})&nbsp; ${esc(t.replace(/^#+\s*/, ''))}</span></h4></div>`;
                 } else if (t) body.push(t);
             });
             flush();
@@ -1590,7 +1586,7 @@ window.loginAdmin = async function() {
                 toolbar_mode: 'wrap',
                 toolbar: 'undo redo | fontfamily fontsizeinput lineheight styles | bold italic underline strikethrough | forecolor backcolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | custom_image custom_pdf custom_subtopic custom_subtopic_clean custom_layout custom_layout_split | link table | removeformat code | custom_save',
                 
-                font_family_formats: 'IBM Plex Sans Thai=IBM Plex Sans Thai,sans-serif; Sarabun=Sarabun,sans-serif; Arial=arial,helvetica,sans-serif;',
+                font_family_formats: 'Kanit=Kanit,sans-serif; Sarabun=Sarabun,sans-serif; Prompt=Prompt,sans-serif; Inter=Inter,sans-serif; Arial=arial,helvetica,sans-serif;',
                 
                 style_formats: [
                     { title: 'ระยะห่างก่อน/หลัง (Margin)', items: [
@@ -1725,7 +1721,7 @@ window.loginAdmin = async function() {
                 <div class="subitem-card" style="margin: 0.25rem 0 1.25rem 0; padding: 1.25rem 1.5rem; background: #ffffff; border: 1px solid ${borderStr}; border-left: 6px solid ${borderLeftStr}; border-radius: 1.25rem; box-shadow: 0 10px 25px -5px ${shadowStr};">
                     <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
                         <span style="display: inline-flex; align-items: center; justify-content: center; width: 2.2rem; height: 2.2rem; background: ${iconBg}; color: ${iconColor}; border-radius: 50%; font-size: 1rem; font-weight: bold;">✦</span>
-                        <h4 style="margin: 0; font-size: 1.35rem; font-weight: 700; color: ${titleColor}; font-family: 'IBM Plex Sans Thai', sans-serif;">${subTitle}</h4>
+                        <h4 style="margin: 0; font-size: 1.35rem; font-weight: 700; color: ${titleColor}; font-family: 'Kanit', sans-serif;">${subTitle}</h4>
                     </div>
                     <div style="font-size: 1.05rem; color: #334155; line-height: 1.7; padding-left: 0.5rem;">
                         <p>กรอกรายละเอียดการปฏิบัติงาน รูปภาพ หรือหลักฐานของหัวข้อย่อยนี้ที่นี่...</p>
@@ -1749,7 +1745,7 @@ window.loginAdmin = async function() {
             const cleanHtml = `
                 <div style="display: flex; align-items: center; gap: 0.75rem; margin: 1.5rem 0 0.5rem 0;">
                     <span style="display: inline-flex; align-items: center; justify-content: center; width: 2.2rem; height: 2.2rem; background: ${iconBg}; color: ${iconColor}; border-radius: 50%; font-size: 1rem; font-weight: bold;">✦</span>
-                    <h4 style="margin: 0; font-size: 1.35rem; font-weight: 700; color: ${titleColor}; font-family: 'IBM Plex Sans Thai', sans-serif;">${subTitle}</h4>
+                    <h4 style="margin: 0; font-size: 1.35rem; font-weight: 700; color: ${titleColor}; font-family: 'Kanit', sans-serif;">${subTitle}</h4>
                 </div>
                 <div style="font-size: 1.05rem; color: #334155; line-height: 1.7; padding-left: 3rem; margin-bottom: 1.5rem;">
                     <p>พิมพ์รายละเอียดเนื้อหาของหัวข้อย่อยนี้ที่นี่...</p>
