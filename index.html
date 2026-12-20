@@ -312,7 +312,7 @@
             #home-eval-round { font-size: clamp(3.5rem, min(4.2vw, 7.5vh), 5.5rem) !important; white-space: nowrap; }
             #home-name { font-size: clamp(2.8rem, min(3.2vw, 5.7vh), 4.1rem) !important; white-space: nowrap; }
             #home-school { font-size: clamp(1.4rem, min(1.55vw, 2.75vh), 2rem) !important; }
-            #page-1 .border-t.max-w-md { max-width: none; }
+            #page-1 .border-t.max-w-md { max-width: min(36rem, 100%); }
             .rs-side > * { font-size: clamp(1.6rem, min(1.85vw, 3.3vh), 2.4rem); }
         }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
@@ -2376,12 +2376,12 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
                     .sort((a,b) => (parseInt(a.replace('Orbit','')) || 0) - (parseInt(b.replace('Orbit','')) || 0));
                 
                 let totalOrbits = orbitKeys.length;
-                const nR = 4;
+                const nR = 3;
 
                 orbitKeys.forEach((key, index) => {
                     let rawUrl = db.settings[key];
                     let imgUrl = window.formatDriveLink(rawUrl);
-                    const ri = [1, 3, 0, 2][index % 4]; const jit = [0, 7, -5, 4, -8, 3, -3, 6, -6, 2, 5, -4][index % 12];
+                    const ri = [1, 2, 0][index % 3]; const jit = [0, 7, -5, 4, -8, 3, -3, 6, -6, 2, 5, -4][index % 12];
                     let startAngle = (360 / Math.max(totalOrbits, 1)) * index + jit; // กระจายรอบวง เหลื่อมเล็กน้อยให้ดูเป็นธรรมชาติ
                     let duration = 80;
                     
@@ -3131,10 +3131,10 @@ addEventListener('resize', () => window.equalizeCompHeads());
 <script>
 (function(){ function fit(){ const c = document.getElementById('hero-col'), st = document.getElementById('hero-stage'); if (!c || !st) return;
   const H = c.clientHeight, W = c.clientWidth;
-  const p = Math.round(Math.min(170, Math.max(90, H * .145))), cs = Math.round(Math.min(420, Math.max(220, H * .34)));
-  const r1 = cs / 2 + p / 2 + 14, r4 = Math.max(r1 + 3 * p * .8, Math.min(H * .56, W * .54));
+  const p = Math.round(Math.min(180, Math.max(96, H * .16))), cs = Math.round(Math.min(440, Math.max(230, H * .36)));
+  const r1 = cs / 2 + p / 2 + 14, r3 = Math.max(r1 + 2 * p * .85, Math.min(H * .47, W * .48));
   st.style.setProperty('--pSize', p + 'px'); st.style.setProperty('--cSize', cs + 'px');
-  [0, 1, 2, 3].forEach(i => st.style.setProperty(`--r${i + 1}`, Math.round(r1 + (r4 - r1) * i / 3) + 'px')); }
+  [0, 1, 2].forEach(i => st.style.setProperty(`--r${i + 1}`, Math.round(r1 + (r3 - r1) * i / 2) + 'px')); st.style.setProperty('--r4', Math.round(r3 + p) + 'px'); }
   addEventListener('resize', fit); document.addEventListener('DOMContentLoaded', fit); setTimeout(fit, 300); })();
 </script>
 </body>
