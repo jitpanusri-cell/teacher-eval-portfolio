@@ -557,37 +557,40 @@
         </div>
 
         <!-- Page 4: Categories -->
-        <div id="page-4" class="page-section p-4 md:p-8 max-w-[1600px] mx-auto mt-4 w-full flex-grow flex flex-col justify-center pt-20">
+        <div id="page-4" class="page-section p-4 md:p-8 max-w-6xl mx-auto mt-4 w-full flex-grow flex flex-col justify-center pt-20">
             <div class="text-center mb-12" data-aos="fade-down">
                 <h2 class="text-3xl md:text-4xl font-semibold text-slate-800 mb-2">องค์ประกอบการประเมิน</h2>
                 <p class="text-slate-600 text-xl">คลิกเพื่อดูรายละเอียดการประเมินในแต่ละด้าน</p>
             </div>
             <div id="comp-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto w-full">
                 <button onclick="goToPage(5)" class="premium-card group relative p-0 flex flex-col justify-start h-full overflow-hidden text-left border border-slate-100 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-500/10 transition-all duration-300" data-aos="fade-right">
-                    <div class="w-full shrink-0 py-6 min-h-[7.5rem] bg-gradient-to-br from-brand-50 via-white to-white relative overflow-hidden flex items-center gap-4 px-7 border-b border-slate-100">
-                        <div class="w-14 h-14 shrink-0 bg-white rounded-full shadow-lg flex items-center justify-center text-brand-500 text-2xl z-10 group-hover:scale-110 transition-transform"><i class="fas fa-user-shield"></i></div>
-                        <div class="min-w-0"><span class="text-sm font-medium text-brand-600 uppercase tracking-widest mb-1 block">องค์ประกอบที่ 1</span><h3 class="text-2xl font-semibold text-slate-800 leading-snug group-hover:text-brand-600 transition-colors">ด้านวิชาชีพ</h3></div>
+                    <div class="h-40 w-full shrink-0 bg-gradient-to-br from-brand-50 via-white to-white relative overflow-hidden flex items-center justify-center border-b border-slate-100">
+                        <div class="w-20 h-20 bg-white rounded-full shadow-lg flex items-center justify-center text-brand-500 text-4xl z-10 group-hover:scale-110 transition-transform"><i class="fas fa-user-shield"></i></div>
                     </div>
                     <div class="p-7 bg-white w-full flex-grow">
+                        <span class="text-sm font-medium text-brand-600 uppercase tracking-widest mb-1 block">องค์ประกอบที่ 1</span>
+                        <h3 class="text-2xl font-semibold text-slate-800 leading-snug mb-3 group-hover:text-brand-600 transition-colors">ด้านวิชาชีพ</h3>
                         <div id="comp1-desc" class="text-slate-600 text-lg">การจัดการเรียนรู้ การส่งเสริมและสนับสนุนการจัดการเรียนรู้</div>
                     </div>
                 </button>
                 
                 <button id="comp2-card" onclick="goToPage(6)" class="premium-card group relative p-0 flex flex-col justify-start h-full overflow-hidden text-left border border-slate-100 hover:-translate-y-1 hover:shadow-xl hover:shadow-amber-500/10 transition-all duration-300" data-aos="fade-left">
-                    <div class="w-full shrink-0 py-6 min-h-[7.5rem] bg-gradient-to-br from-amber-50 via-white to-white relative overflow-hidden flex items-center gap-4 px-7 border-b border-slate-100">
-                        <div class="w-14 h-14 shrink-0 bg-white rounded-full shadow-lg flex items-center justify-center text-amber-500 text-2xl z-10 group-hover:scale-110 transition-transform"><i class="fas fa-laptop-code"></i></div>
-                        <div class="min-w-0"><span class="text-sm font-medium text-amber-500 uppercase tracking-widest mb-1 block" id="comp2-label">องค์ประกอบที่ 2</span><h3 class="text-2xl font-semibold text-slate-800 leading-snug group-hover:text-amber-500 transition-colors">ด้านคุณลักษณะส่วนบุคคล</h3></div>
+                    <div class="h-40 w-full shrink-0 bg-gradient-to-br from-amber-50 via-white to-white relative overflow-hidden flex items-center justify-center border-b border-slate-100">
+                        <div class="w-20 h-20 bg-white rounded-full shadow-lg flex items-center justify-center text-amber-500 text-4xl z-10 group-hover:scale-110 transition-transform"><i class="fas fa-laptop-code"></i></div>
                     </div>
                     <div class="p-7 bg-white w-full flex-grow">
+                        <span class="text-sm font-medium text-amber-500 uppercase tracking-widest mb-1 block" id="comp2-label">องค์ประกอบที่ 2</span>
+                        <h3 class="text-2xl font-semibold text-slate-800 leading-snug mb-3 group-hover:text-amber-500 transition-colors">ด้านคุณลักษณะส่วนบุคคล</h3>
                         <div id="comp2-desc" class="text-slate-600 text-lg">วินัย ความรับผิดชอบ การทำงานร่วมกับผู้อื่น และการเป็นแบบอย่างที่ดี</div>
                     </div>
                 </button>
                 <button id="comp3-card" onclick="goToPage(9)" class="round3-only premium-card group relative p-0 flex flex-col justify-start h-full overflow-hidden text-left border border-slate-100 hover:-translate-y-1 hover:shadow-xl hover:shadow-sky-500/10 transition-all duration-300">
-                    <div class="w-full shrink-0 py-6 min-h-[7.5rem] bg-gradient-to-br from-sky-50 via-white to-white relative overflow-hidden flex items-center gap-4 px-7 border-b border-slate-100">
-                        <div class="w-14 h-14 shrink-0 bg-white rounded-full shadow-lg flex items-center justify-center text-sky-500 text-2xl z-10 group-hover:scale-110 transition-transform"><i class="fas fa-people-group"></i></div>
-                        <div class="min-w-0"><span class="text-sm font-medium text-sky-500 uppercase tracking-widest mb-1 block">องค์ประกอบที่ 2</span><h3 class="text-2xl font-semibold text-slate-800 leading-snug group-hover:text-sky-500 transition-colors">ด้านสังคม</h3></div>
+                    <div class="h-40 w-full shrink-0 bg-gradient-to-br from-sky-50 via-white to-white relative overflow-hidden flex items-center justify-center border-b border-slate-100">
+                        <div class="w-20 h-20 bg-white rounded-full shadow-lg flex items-center justify-center text-sky-500 text-4xl z-10 group-hover:scale-110 transition-transform"><i class="fas fa-people-group"></i></div>
                     </div>
                     <div class="p-7 bg-white w-full flex-grow">
+                        <span class="text-sm font-medium text-sky-500 uppercase tracking-widest mb-1 block">องค์ประกอบที่ 2</span>
+                        <h3 class="text-2xl font-semibold text-slate-800 leading-snug mb-3 group-hover:text-sky-500 transition-colors">ด้านสังคม</h3>
                         <div id="comp3-desc" class="text-slate-600 text-lg">การมีส่วนร่วมและการทำงานร่วมกับชุมชนและสังคม</div>
                     </div>
                 </button>
@@ -3065,7 +3068,7 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
 </script>
 <script>
 window.equalizeCompHeads = function(){
-  const hs = [...document.querySelectorAll('#comp-grid .py-6')]; hs.forEach(h => h.style.height = '');
+  const hs = [...document.querySelectorAll('#comp-grid h3')]; hs.forEach(h => h.style.height = '');
   if (innerWidth < 768) return;
   const m = Math.max(...hs.map(h => h.offsetHeight)); hs.forEach(h => h.style.height = m + 'px');
 };
