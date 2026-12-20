@@ -2332,6 +2332,7 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
                         head.prepend(im);
                     }
                     if (im.getAttribute('src') !== src) im.src = src;
+                    im.style.objectPosition = (db.settings && db.settings['CompCoverPos' + (i + 1)]) || 'center';
                 });
             } catch (e) { console.warn(e); }
             ['home-name','prof-name'].forEach(id => { if(document.getElementById(id)) document.getElementById(id).innerText = db.settings.Name || 'นายจิตรภาณุ ศรีหวัง (เก่ง)';});
