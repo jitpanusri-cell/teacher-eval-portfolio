@@ -3,6 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="แฟ้มสะสมผลงานและรายงานผลการประเมินครูผู้ช่วย นายจิตรภาณุ ศรีหวัง โรงเรียนมหาวชิราวุธ สงขลา">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="รายงานประเมินครูผู้ช่วย - นายจิตรภาณุ ศรีหวัง">
+    <meta property="og:description" content="แฟ้มสะสมผลงานครูผู้ช่วย โรงเรียนมหาวชิราวุธ สงขลา">
+    <meta property="og:image" content="https://lh3.googleusercontent.com/d/1il4btHlGddZ4r__dBzSOI1FQ3edd-0M-=w800">
+    <meta name="twitter:card" content="summary_large_image">
     <title>รายงานประเมินครูผู้ช่วย - นายจิตรภาณุ ศรีหวัง</title>
     
     <!-- Favicon -->
@@ -23,7 +29,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tinymce/6.8.2/tinymce.min.js" referrerpolicy="origin"></script>
 
     <!-- Supabase JS Client สำหรับเชื่อมต่อฐานข้อมูลโดยตรงบน Frontend -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.min.js"></script>
     
     <script>
         tailwind.config = {
@@ -387,7 +393,7 @@
                     <div class="circle-ring w-[800px] h-[800px] opacity-20"></div>
                     <div class="glow-effect"></div>
                     <div class="absolute top-1/2 left-1/2 floating-center w-56 h-56 rounded-full overflow-hidden border-4 border-white shadow-2xl z-20 hover:scale-105 transition-transform duration-500 bg-white">
-                        <img id="main-profile-img" src="https://images.unsplash.com/photo-1544717302-de2939b7ef71?w=400&q=80" alt="Profile" class="w-full h-full object-cover">
+                        <img id="main-profile-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23e2e8f0'/%3E%3Ccircle cx='50' cy='38' r='18' fill='%2394a3b8'/%3E%3Cpath d='M18 92c4-20 18-30 32-30s28 10 32 30z' fill='%2394a3b8'/%3E%3C/svg%3E" alt="Profile" class="w-full h-full object-cover">
                     </div>
                     <div id="orbit-container" class="absolute inset-0 pointer-events-auto"></div>
                 </div>
@@ -410,7 +416,7 @@
                 <div class="relative group w-64 h-80 flex-shrink-0">
                     <div class="absolute inset-0 bg-brand-100 rounded-[2rem] transform rotate-6 group-hover:rotate-12 transition-transform duration-500 shadow-md"></div>
                     <div class="relative w-full h-full bg-white rounded-[2rem] overflow-hidden shadow-xl border border-slate-50 z-10">
-                        <img id="profile-page-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?fit=crop&w=300&q=80" alt="รูปโปรไฟล์" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <img id="profile-page-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23e2e8f0'/%3E%3Ccircle cx='50' cy='38' r='18' fill='%2394a3b8'/%3E%3Cpath d='M18 92c4-20 18-30 32-30s28 10 32 30z' fill='%2394a3b8'/%3E%3C/svg%3E" alt="รูปโปรไฟล์" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
                     </div>
                 </div>
                 <div class="flex-1 w-full">
@@ -511,7 +517,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto w-full">
                 <button onclick="goToPage(5)" class="premium-card group relative p-0 overflow-hidden text-left border border-slate-100 hover:-translate-y-2 hover:shadow-2xl hover:shadow-brand-500/10 transition-all duration-300" data-aos="fade-right">
                     <div class="h-48 bg-slate-100 relative overflow-hidden flex items-center justify-center">
-                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1577896851231-70ef18881754?w=600&q=80')] bg-cover bg-center opacity-40 group-hover:opacity-60 group-hover:scale-105 transition-all duration-700"></div>
+                        <div class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent opacity-40 group-hover:opacity-60 group-hover:scale-105 transition-all duration-700"></div>
                         <div class="w-16 h-16 bg-white rounded-full shadow-lg flex items-center justify-center text-brand-500 text-3xl z-10 group-hover:scale-110 transition-transform"><i class="fas fa-user-shield"></i></div>
                     </div>
                     <div class="p-8 bg-white/80">
@@ -523,7 +529,7 @@
                 
                 <button onclick="goToPage(6)" class="premium-card group relative p-0 overflow-hidden text-left border border-slate-100 hover:-translate-y-2 hover:shadow-2xl hover:shadow-amber-500/10 transition-all duration-300" data-aos="fade-left">
                     <div class="h-48 bg-slate-100 relative overflow-hidden flex items-center justify-center">
-                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=600&q=80')] bg-cover bg-center opacity-40 group-hover:opacity-60 group-hover:scale-105 transition-all duration-700"></div>
+                        <div class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent opacity-40 group-hover:opacity-60 group-hover:scale-105 transition-all duration-700"></div>
                         <div class="w-16 h-16 bg-white rounded-full shadow-lg flex items-center justify-center text-amber-500 text-3xl z-10 group-hover:scale-110 transition-transform"><i class="fas fa-laptop-code"></i></div>
                     </div>
                     <div class="p-8 bg-white/80">
@@ -1493,6 +1499,19 @@ window.loginAdmin = async function() {
 
 
         // ===== ตัวช่วยเขียนแบบง่าย: ข้อความธรรมดา -> HTML รูปแบบเดียวกับรายการเดิม =====
+        window.compressImage = async function(file, max = 1600, q = 0.82) {
+            try {
+                if (!file || !/^image\/(jpeg|png|webp|heic|heif)$/i.test(file.type) || file.size < 400000) return file;
+                const bmp = await createImageBitmap(file);
+                const r = Math.min(1, max / Math.max(bmp.width, bmp.height));
+                const c = document.createElement('canvas');
+                c.width = Math.round(bmp.width * r); c.height = Math.round(bmp.height * r);
+                c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+                const blob = await new Promise(res => c.toBlob(res, 'image/jpeg', q));
+                if (!blob || blob.size >= file.size) return file;
+                return new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' });
+            } catch (e) { return file; }
+        };
         window.easyWriterBuild = function(append) {
             const esc = t => t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
             const P = t => `<span style="font-family: Sarabun, sans-serif; font-size: 16pt;">${esc(t)}</span>`;
@@ -1570,8 +1589,8 @@ window.loginAdmin = async function() {
                 paste_data_images: true,
                 images_upload_handler: async function (blobInfo, progress) {
                     return new Promise(async (resolve, reject) => {
-                        const file = blobInfo.blob();
-                        const fileName = Date.now() + '-' + blobInfo.filename();
+                        const file = await window.compressImage(new File([blobInfo.blob()], blobInfo.filename(), { type: blobInfo.blob().type }));
+                        const fileName = Date.now() + '-' + file.name;
                         try {
                             const { data, error } = await supabaseClient.storage
                                 .from('media') 
@@ -1728,7 +1747,7 @@ window.loginAdmin = async function() {
                     <tbody>
                         <tr>
                             <td style="width: 35%; vertical-align: top; padding-right: 15px;">
-                                <img src="https://images.unsplash.com/photo-1544717302-de2939b7ef71?w=400&q=80" alt="ภาพประกอบ" style="width: 100%; height: auto; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); margin: 8px 0; display: block;" data-styled="true" />
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 75'%3E%3Crect width='100' height='75' fill='%23e2e8f0'/%3E%3Cpath d='M20 60l20-24 14 16 10-10 16 18z' fill='%2394a3b8'/%3E%3Ccircle cx='70' cy='22' r='7' fill='%2394a3b8'/%3E%3C/svg%3E" alt="ภาพประกอบ" style="width: 100%; height: auto; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); margin: 8px 0; display: block;" data-styled="true" />
                             </td>
                             <td style="width: 65%; vertical-align: top; padding-left: 10px;">
                                 <div style="display: flex; align-items: flex-start; margin-bottom: 10px;">
@@ -1754,7 +1773,7 @@ window.loginAdmin = async function() {
                     <tbody>
                         <tr>
                             <td style="width: 45%; vertical-align: top; padding-right: 15px;">
-                                <img src="https://images.unsplash.com/photo-1544717302-de2939b7ef71?w=400&q=80" alt="ภาพประกอบ" style="width: 100%; height: auto; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); margin: 8px 0; display: block;" data-styled="true" />
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 75'%3E%3Crect width='100' height='75' fill='%23e2e8f0'/%3E%3Cpath d='M20 60l20-24 14 16 10-10 16 18z' fill='%2394a3b8'/%3E%3Ccircle cx='70' cy='22' r='7' fill='%2394a3b8'/%3E%3C/svg%3E" alt="ภาพประกอบ" style="width: 100%; height: auto; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); margin: 8px 0; display: block;" data-styled="true" />
                             </td>
                             <td style="width: 55%; vertical-align: top; padding-left: 15px;">
                                 <div style="border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; background-color: #ffffff;">
@@ -1853,7 +1872,7 @@ window.loginAdmin = async function() {
                 const urlInput = document.getElementById('media-modal-input').value.trim();
 
                 if (fileInput.files && fileInput.files[0]) {
-                    const file = fileInput.files[0];
+                    const file = await window.compressImage(fileInput.files[0]);
                     window.showToast("กำลังอัปโหลดไฟล์ขึ้น Supabase Storage...", "success");
                     
                     const fileName = Date.now() + '-' + file.name;
@@ -2153,7 +2172,7 @@ window.loginAdmin = async function() {
                     itemDiv.style.setProperty('--orbit-radius', `${radius}px`);
                     itemDiv.style.setProperty('--orbit-duration', `${duration}s`);
                     itemDiv.style.setProperty('--start-angle', `${startAngle}deg`);
-                    itemDiv.innerHTML = `<img src="${imgUrl}" class="w-full h-full object-cover rounded-full pointer-events-none" onerror="this.src='https://images.unsplash.com/photo-1544717302-de2939b7ef71?w=200'">`;
+                    itemDiv.innerHTML = `<img src="${imgUrl}" class="w-full h-full object-cover rounded-full pointer-events-none" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23e2e8f0'/%3E%3Ccircle cx='50' cy='38' r='18' fill='%2394a3b8'/%3E%3Cpath d='M18 92c4-20 18-30 32-30s28 10 32 30z' fill='%2394a3b8'/%3E%3C/svg%3E&quot;">`;
                     orbitContainer.appendChild(itemDiv);
                 });
             }
@@ -2212,7 +2231,7 @@ window.loginAdmin = async function() {
                 pfGrid.innerHTML = db.portfolio.map(p => `
                     <div class="premium-card group p-0 overflow-hidden border border-slate-100 hover:-translate-y-2 transition-all duration-300">
                         <div class="h-56 bg-slate-100 relative overflow-hidden">
-                            <img src="${window.formatDriveLink(p['รูปภาพ']) || 'https://images.unsplash.com/photo-1577896851231-70ef18881754?w=500&q=80'}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="ผลงาน">
+                            <img src="${window.formatDriveLink(p['รูปภาพ']) || 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 75%27%3E%3Crect width=%27100%27 height=%2775%27 fill=%27%23e2e8f0%27/%3E%3Cpath d=%27M20 60l20-24 14 16 10-10 16 18z%27 fill=%27%2394a3b8%27/%3E%3Ccircle cx=%2770%27 cy=%2722%27 r=%277%27 fill=%27%2394a3b8%27/%3E%3C/svg%3E'}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="ผลงาน">
                         </div>
                         <div class="p-6 bg-white">
                             <span class="text-xs font-medium text-brand-600 uppercase tracking-widest mb-2 block">${p['หมวดหมู่'] || 'ผลงาน'}</span>
