@@ -2368,7 +2368,7 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
                     
                     let itemDiv = document.createElement('div');
                     itemDiv.className = 'orbit-animated-item w-20 h-20 md:w-24 md:h-24 bg-white rounded-full p-1 shadow-xl border border-white z-20 overflow-hidden';
-                    itemDiv.style.setProperty('--orbit-radius', (nR === 2 && ri === 0) ? 'calc(var(--rOut) - 100px)' : 'var(--rOut)');
+                    itemDiv.style.setProperty('--orbit-radius', (nR === 2 && ri === 0) ? 'max(180px, calc(var(--rOut) - 100px))' : 'var(--rOut)');
                     itemDiv.style.setProperty('--orbit-duration', `${duration}s`);
                     itemDiv.style.setProperty('--start-angle', `${startAngle}deg`);
                     itemDiv.innerHTML = `<img src="${imgUrl}" class="w-full h-full object-cover rounded-full pointer-events-none" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23e2e8f0'/%3E%3Ccircle cx='50' cy='38' r='18' fill='%2394a3b8'/%3E%3Cpath d='M18 92c4-20 18-30 32-30s28 10 32 30z' fill='%2394a3b8'/%3E%3C/svg%3E&quot;">`;
