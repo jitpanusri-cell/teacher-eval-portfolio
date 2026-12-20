@@ -1389,6 +1389,7 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
             }
             
             document.body.classList.toggle('on-home', pageNumber === 1);
+            if (pageNumber === 4) setTimeout(window.equalizeCompHeads, 60);
             const footer = document.getElementById('global-footer');
             if(footer) {
                 if(pageNumber === 1 || pageNumber === 5 || pageNumber === 6 || pageNumber === 9) {
@@ -3061,6 +3062,14 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
   function loop(ts){ if (!document.hidden && ts - last > 33) { t += .035; draw(); last = ts; } requestAnimationFrame(loop); }
   still ? draw() : requestAnimationFrame(loop);
 })();
+</script>
+<script>
+window.equalizeCompHeads = function(){
+  const hs = [...document.querySelectorAll('#comp-grid .py-6')]; hs.forEach(h => h.style.height = '');
+  if (innerWidth < 768) return;
+  const m = Math.max(...hs.map(h => h.offsetHeight)); hs.forEach(h => h.style.height = m + 'px');
+};
+addEventListener('resize', () => window.equalizeCompHeads());
 </script>
 </body>
 </html>
