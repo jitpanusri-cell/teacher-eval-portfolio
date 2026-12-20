@@ -154,7 +154,7 @@
             from { transform: translate(-50%, -50%) rotate(var(--start-angle)) translateX(var(--orbit-radius)) rotate(calc(-1 * var(--start-angle))); }
             to { transform: translate(-50%, -50%) rotate(calc(var(--start-angle) + 360deg)) translateX(var(--orbit-radius)) rotate(calc(-1 * (var(--start-angle) + 360deg))); }
         }
-        .hero-stage { position: absolute; inset: 0; --rOut: 330px; }
+        .hero-stage { position: absolute; inset: 0; --rOut: 330px; --rIn: 230px; --pSize: 96px; --cSize: 224px; }
         .orbit-animated-item {
             position: absolute; top: 50%; left: 50%;
             animation: orbit-rotate var(--orbit-duration) linear infinite;
@@ -287,16 +287,24 @@
         #bg-lines { position:absolute; inset:0; width:100%; height:100%; transition: opacity .6s ease; }
         body.on-home #bg-lines { opacity: .7; }
         .round-switch { position: relative; display: inline-flex; align-items: baseline; padding: .25rem 0; }
-        .rs-side { display: inline-flex; align-items: baseline; gap: 1rem; max-width: 0; opacity: 0; overflow: visible; white-space: nowrap;
+        .rs-side { display: inline-flex; align-items: baseline; gap: 1.6rem; max-width: 0; opacity: 0; overflow: visible; white-space: nowrap;
             transition: max-width .5s cubic-bezier(.22,1,.36,1), opacity .3s ease, margin .5s cubic-bezier(.22,1,.36,1); pointer-events: none; }
         .round-switch:hover .rs-side, .round-switch.open .rs-side { max-width: 30rem; opacity: 1; pointer-events: auto; }
-        .round-switch:hover #rs-before, .round-switch.open #rs-before { margin-right: 1.1rem; }
-        .round-switch:hover #rs-after, .round-switch.open #rs-after { margin-left: 1.1rem; }
+        .round-switch:hover #rs-before, .round-switch.open #rs-before { margin-right: 1.9rem; }
+        .round-switch:hover #rs-after, .round-switch.open #rs-after { margin-left: 1.9rem; }
         .rs-side > * { font-size: 1.6rem; font-weight: 600; color: #94a3b8; text-decoration: none; display: inline-block;
-            transform: scale(var(--mag, 1)); transform-origin: 50% 85%; transition: transform .18s ease-out, color .2s; }
+            transform: scale(var(--mag, 1)); transform-origin: 50% 85%; margin: 0 calc((var(--mag, 1) - 1) * 2.4em); transition: transform .18s ease-out, margin .18s ease-out, color .2s; }
         .rs-side > a:hover { color: #16a34a; }
         .rs-side > .off { color: #d5dde7; cursor: not-allowed; }
         @media (max-width: 640px) { .rs-side > * { font-size: 1rem; } .rs-side { gap: .6rem; } }
+        @media (min-width: 1024px) {
+            #page-1 h1 { font-size: clamp(3.75rem, min(5.2vw, 9.2vh), 6.5rem) !important; }
+            #home-position { font-size: clamp(1.9rem, min(2.5vw, 4.4vh), 3.2rem) !important; }
+            #home-eval-round { font-size: clamp(3.75rem, min(5vw, 9vh), 6.5rem) !important; }
+            #home-name { font-size: clamp(3rem, min(3.8vw, 6.8vh), 4.8rem) !important; }
+            #home-school { font-size: clamp(1.5rem, min(1.8vw, 3.2vh), 2.3rem) !important; }
+            .rs-side > * { font-size: clamp(1.6rem, min(2vw, 3.6vh), 2.6rem); }
+        }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
         @media (max-width: 640px) {
             .page-nav { display: grid !important; grid-template-columns: 1fr 1fr; gap: .6rem !important; }
@@ -446,14 +454,14 @@
                     </div>
                 </div>
 
-                <div id="hero-col" class="w-full md:w-[50%] relative hidden md:flex items-center justify-center z-10 animate-on-load delay-200" style="height: calc(100vh - 5rem);">
+                <div id="hero-col" class="w-full md:w-[50%] relative hidden md:flex items-center justify-center z-10 animate-on-load delay-200" style="height: calc(100vh - 2rem);">
                     <div id="hero-stage" class="hero-stage">
-                    <div class="circle-ring" style="width: calc(2 * var(--rOut) - 400px); height: calc(2 * var(--rOut) - 400px);"></div>
-                    <div class="circle-ring opacity-70" style="width: calc(2 * var(--rOut) - 200px); height: calc(2 * var(--rOut) - 200px);"></div>
+                    <div class="circle-ring" style="width: calc(var(--cSize) + 50px); height: calc(var(--cSize) + 50px);"></div>
+                    <div class="circle-ring opacity-70" style="width: calc(2 * var(--rIn)); height: calc(2 * var(--rIn));"></div>
                     <div class="circle-ring opacity-40" style="width: calc(2 * var(--rOut)); height: calc(2 * var(--rOut));"></div>
-                    <div class="circle-ring opacity-20" style="width: calc(2 * var(--rOut) + 180px); height: calc(2 * var(--rOut) + 180px);"></div>
+                    <div class="circle-ring opacity-20" style="width: calc(2 * var(--rOut) + 150px); height: calc(2 * var(--rOut) + 150px);"></div>
                     <div class="glow-effect"></div>
-                    <div class="absolute top-1/2 left-1/2 floating-center w-56 h-56 rounded-full overflow-hidden border-4 border-white shadow-2xl z-20 hover:scale-105 transition-transform duration-500 bg-white">
+                    <div class="absolute top-1/2 left-1/2 floating-center rounded-full  overflow-hidden border-4 border-white shadow-2xl z-20 hover:scale-105 transition-transform duration-500 bg-white" style="width: var(--cSize, 224px); height: var(--cSize, 224px);">
                         <img id="main-profile-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23e2e8f0'/%3E%3Ccircle cx='50' cy='38' r='18' fill='%2394a3b8'/%3E%3Cpath d='M18 92c4-20 18-30 32-30s28 10 32 30z' fill='%2394a3b8'/%3E%3C/svg%3E" alt="Profile" class="w-full h-full object-cover">
                     </div>
                     <div id="orbit-container" class="absolute inset-0 pointer-events-auto"></div>
@@ -2367,8 +2375,9 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
                     let duration = 90;
                     
                     let itemDiv = document.createElement('div');
-                    itemDiv.className = 'orbit-animated-item w-20 h-20 md:w-24 md:h-24 bg-white rounded-full p-1 shadow-xl border border-white z-20 overflow-hidden';
-                    itemDiv.style.setProperty('--orbit-radius', (nR === 2 && ri === 0) ? 'max(180px, calc(var(--rOut) - 100px))' : 'var(--rOut)');
+                    itemDiv.style.width = itemDiv.style.height = 'var(--pSize, 96px)';
+                    itemDiv.className = 'orbit-animated-item bg-white rounded-full p-1 shadow-xl border border-white z-20 overflow-hidden';
+                    itemDiv.style.setProperty('--orbit-radius', (nR === 2 && ri === 0) ? 'var(--rIn)' : 'var(--rOut)');
                     itemDiv.style.setProperty('--orbit-duration', `${duration}s`);
                     itemDiv.style.setProperty('--start-angle', `${startAngle}deg`);
                     itemDiv.innerHTML = `<img src="${imgUrl}" class="w-full h-full object-cover rounded-full pointer-events-none" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23e2e8f0'/%3E%3Ccircle cx='50' cy='38' r='18' fill='%2394a3b8'/%3E%3Cpath d='M18 92c4-20 18-30 32-30s28 10 32 30z' fill='%2394a3b8'/%3E%3C/svg%3E&quot;">`;
@@ -3110,7 +3119,12 @@ addEventListener('resize', () => window.equalizeCompHeads());
 </script>
 <script>
 (function(){ function fit(){ const c = document.getElementById('hero-col'), st = document.getElementById('hero-stage'); if (!c || !st) return;
-  const r = Math.max(240, Math.min(c.clientWidth / 2, c.clientHeight / 2) - 50); st.style.setProperty('--rOut', Math.round(Math.min(r, 400)) + 'px'); }
+  const H = c.clientHeight, W = c.clientWidth + 120;
+  const p = Math.round(Math.min(150, Math.max(90, H * .17))), cs = Math.round(Math.min(360, Math.max(220, H * .42)));
+  const rOut = Math.round(Math.min(H / 2 - p / 2 - 6, W / 2 - p / 2));
+  const rIn = Math.round(Math.max(cs / 2 + p / 2 + 18, rOut - p * .95));
+  st.style.setProperty('--pSize', p + 'px'); st.style.setProperty('--cSize', cs + 'px');
+  st.style.setProperty('--rOut', rOut + 'px'); st.style.setProperty('--rIn', rIn + 'px'); }
   addEventListener('resize', fit); document.addEventListener('DOMContentLoaded', fit); setTimeout(fit, 300); })();
 </script>
 </body>
