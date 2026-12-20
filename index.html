@@ -154,6 +154,7 @@
             from { transform: translate(-50%, -50%) rotate(var(--start-angle)) translateX(var(--orbit-radius)) rotate(calc(-1 * var(--start-angle))); }
             to { transform: translate(-50%, -50%) rotate(calc(var(--start-angle) + 360deg)) translateX(var(--orbit-radius)) rotate(calc(-1 * (var(--start-angle) + 360deg))); }
         }
+        .hero-stage { position: absolute; left: 50%; top: 50%; width: 860px; height: 860px; transform: translate(-50%, -50%) scale(var(--k, 1)); }
         .orbit-animated-item {
             position: absolute; top: 50%; left: 50%;
             animation: orbit-rotate var(--orbit-duration) linear infinite;
@@ -286,15 +287,20 @@
         #bg-lines { position:absolute; inset:0; width:100%; height:100%; transition: opacity .6s ease; }
         body.on-home #bg-lines { opacity: .7; }
         .round-switch { position: relative; display: inline-flex; align-items: center; gap: 1rem; padding: .25rem 2rem .25rem 0; }
-        .round-opts { display: flex; gap: .5rem; padding-top: .5rem; }
-        .round-opts > * { opacity: 0; transform: translateX(-14px) scale(.7); pointer-events: none;
+        .round-opts { display: flex; align-items: flex-end; gap: .45rem; padding: .5rem .6rem; border-radius: 1.1rem; height: 3.6rem;
+            background: rgba(255,255,255,.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(226,232,240,.8);
+            opacity: 0; transform: translateX(-10px); transition: opacity .25s ease, transform .35s ease; pointer-events: none; }
+        .round-switch:hover .round-opts, .round-switch:focus-within .round-opts, .round-switch.open .round-opts { opacity: 1; transform: none; pointer-events: auto; }
+        .round-opts > .cur { background: #22c55e; color: #fff; border-color: #22c55e; }
+        .round-opts > * { opacity: 0; transform: translateY(10px) scale(.6); pointer-events: none;
             transition: opacity .3s ease, transform .45s cubic-bezier(.34,1.56,.64,1), background .2s, color .2s;
             padding: .45rem 1rem; border-radius: 999px; background: #fff; border: 1px solid #e2e8f0; white-space: nowrap;
             font-size: 1rem; font-weight: 600; color: #475569; box-shadow: 0 6px 16px -8px rgba(15,23,42,.25); }
         .round-opts > a:hover { background: #22c55e; color: #fff; border-color: #22c55e; }
         .round-opts > .off { color: #cbd5e1; cursor: not-allowed; box-shadow: none; }
-        .round-switch:hover .round-opts > *, .round-switch:focus-within .round-opts > *, .round-switch.open .round-opts > * { opacity: 1; transform: none; pointer-events: auto; }
-        .round-opts > *:nth-child(2) { transition-delay: .05s; } .round-opts > *:nth-child(3) { transition-delay: .1s; }
+        .round-switch:hover .round-opts > *, .round-switch:focus-within .round-opts > *, .round-switch.open .round-opts > * { opacity: 1; transform: scale(var(--mag, 1)); pointer-events: auto; }
+        .round-opts > * { transform-origin: 50% 100%; }
+        .round-opts > * { transition: opacity .3s ease, transform .18s ease-out, background .2s, color .2s !important; }
         @media (max-width: 640px) { .round-opts > * { font-size: .8rem; padding: .3rem .7rem; } .round-switch { gap: .5rem; padding-right: 0; } }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
         @media (max-width: 640px) {
@@ -445,16 +451,18 @@
                     </div>
                 </div>
 
-                <div class="w-full md:w-[50%] h-full relative hidden md:flex items-center justify-center z-10 animate-on-load delay-200">
+                <div id="hero-col" class="w-full md:w-[50%] relative hidden md:flex items-center justify-center z-10 animate-on-load delay-200" style="height: calc(100vh - 5rem);">
+                    <div id="hero-stage" class="hero-stage">
                     <div class="circle-ring w-[320px] h-[320px]"></div>
                     <div class="circle-ring w-[480px] h-[480px] opacity-70"></div>
                     <div class="circle-ring w-[640px] h-[640px] opacity-40"></div>
                     <div class="circle-ring w-[800px] h-[800px] opacity-20"></div>
                     <div class="glow-effect"></div>
-                    <div class="absolute top-1/2 left-1/2 floating-center w-56 h-56 rounded-full overflow-hidden border-4 border-white shadow-2xl z-20 hover:scale-105 transition-transform duration-500 bg-white">
+                    <div class="absolute top-1/2 left-1/2 floating-center w-64 h-64 rounded-full overflow-hidden border-4 border-white shadow-2xl z-20 hover:scale-105 transition-transform duration-500 bg-white">
                         <img id="main-profile-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23e2e8f0'/%3E%3Ccircle cx='50' cy='38' r='18' fill='%2394a3b8'/%3E%3Cpath d='M18 92c4-20 18-30 32-30s28 10 32 30z' fill='%2394a3b8'/%3E%3C/svg%3E" alt="Profile" class="w-full h-full object-cover">
                     </div>
                     <div id="orbit-container" class="absolute inset-0 pointer-events-auto"></div>
+                    </div>
                 </div>
             </div>
             
@@ -1224,9 +1232,16 @@
             const el = document.getElementById('home-eval-round'); if (el && ROUND !== '2') el.textContent = `ครั้งที่ ${ROUND}`;
             const box = document.getElementById('round-opts'), sw = document.getElementById('round-switch'); if (!box || !sw) return;
             const ready = { '2': location.pathname, '3': location.pathname + '?round=3' };
-            box.innerHTML = ['1','2','3','4'].filter(r => r !== ROUND).map(r => ready[r]
-                ? `<a href="${ready[r]}">ครั้งที่ ${r}</a>`
+            box.innerHTML = ['1','2','3','4'].map(r => r === ROUND
+                ? `<span class="cur">ครั้งที่ ${r}</span>`
+                : ready[r] ? `<a href="${ready[r]}">ครั้งที่ ${r}</a>`
                 : `<span class="off" title="ยังไม่เปิดใช้งาน">ครั้งที่ ${r}</span>`).join('');
+            const items = [...box.children];
+            box.addEventListener('mousemove', e => items.forEach(it => {
+                const r = it.getBoundingClientRect(), d = Math.abs(e.clientX - (r.left + r.width / 2));
+                it.style.setProperty('--mag', (1 + .45 * Math.max(0, 1 - d / 110)).toFixed(3));
+            }));
+            box.addEventListener('mouseleave', () => items.forEach(it => it.style.setProperty('--mag', 1)));
             el.addEventListener('click', e => { e.stopPropagation(); sw.classList.toggle('open'); });
             document.addEventListener('click', () => sw.classList.remove('open'));
         });
@@ -2349,20 +2364,22 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
                     .sort((a,b) => (parseInt(a.replace('Orbit','')) || 0) - (parseInt(b.replace('Orbit','')) || 0));
                 
                 let totalOrbits = orbitKeys.length;
-                let radiusPatterns = [180, 255, 330, 405];
+                const rings = [160, 235, 310, 382]; const nR = Math.min(3, Math.max(1, Math.ceil(totalOrbits / 4)));
 
                 orbitKeys.forEach((key, index) => {
                     let rawUrl = db.settings[key];
                     let imgUrl = window.formatDriveLink(rawUrl);
-                    let radius = radiusPatterns[index % radiusPatterns.length];
-                    let startAngle = (360 / Math.max(totalOrbits, 1)) * index;
-                    let duration = 40; // ความเร็วหมุนเท่ากันทุกรูป ป้องกันรูปไล่ทันกันจนไปกองรวมกัน
+                    const ri = index % nR, inRing = Math.ceil((totalOrbits - ri) / nR), pos = Math.floor(index / nR);
+                    let radius = rings[ri + 1];
+                    let startAngle = (360 / Math.max(inRing, 1)) * pos + ri * 37;
+                    let duration = [70, 90, 110][ri]; // รูปในวงเดียวกันหมุนเท่ากัน ไม่ชนกัน
                     
                     let itemDiv = document.createElement('div');
                     itemDiv.className = 'orbit-animated-item w-20 h-20 md:w-24 md:h-24 bg-white rounded-full p-1 shadow-xl border border-white z-20 overflow-hidden';
                     itemDiv.style.setProperty('--orbit-radius', `${radius}px`);
                     itemDiv.style.setProperty('--orbit-duration', `${duration}s`);
                     itemDiv.style.setProperty('--start-angle', `${startAngle}deg`);
+                    if (ri === 1) itemDiv.style.animationDirection = 'reverse';
                     itemDiv.innerHTML = `<img src="${imgUrl}" class="w-full h-full object-cover rounded-full pointer-events-none" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23e2e8f0'/%3E%3Ccircle cx='50' cy='38' r='18' fill='%2394a3b8'/%3E%3Cpath d='M18 92c4-20 18-30 32-30s28 10 32 30z' fill='%2394a3b8'/%3E%3C/svg%3E&quot;">`;
                     orbitContainer.appendChild(itemDiv);
                 });
@@ -3099,6 +3116,11 @@ window.equalizeCompHeads = function(){
   const m = Math.max(...hs.map(h => h.offsetHeight)); hs.forEach(h => h.style.height = m + 'px');
 };
 addEventListener('resize', () => window.equalizeCompHeads());
+</script>
+<script>
+(function(){ function fit(){ const c = document.getElementById('hero-col'), st = document.getElementById('hero-stage'); if (!c || !st) return;
+  const k = Math.min(c.clientWidth / 860, c.clientHeight / 860, 1.15); st.style.setProperty('--k', k.toFixed(3)); }
+  addEventListener('resize', fit); document.addEventListener('DOMContentLoaded', fit); setTimeout(fit, 300); })();
 </script>
 </body>
 </html>
