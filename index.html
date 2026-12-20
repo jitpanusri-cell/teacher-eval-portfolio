@@ -154,9 +154,9 @@
             from { transform: translate(-50%, -50%) rotate(var(--start-angle)) translateX(var(--orbit-radius)) rotate(calc(-1 * var(--start-angle))); }
             to { transform: translate(-50%, -50%) rotate(calc(var(--start-angle) + 360deg)) translateX(var(--orbit-radius)) rotate(calc(-1 * (var(--start-angle) + 360deg))); }
         }
-        .hero-stage .ring-path { border: 2px dashed rgba(34,197,94,.38); }
+        .hero-stage .ring-path { border: 1.5px dashed rgba(34,197,94,.32); }
         .hero-stage .circle-ring { z-index: 5; }
-        .hero-stage { position: absolute; inset: 0; --rOut: 330px; --rIn: 230px; --pSize: 96px; --cSize: 224px; }
+        .hero-stage { position: absolute; inset: 0; --r1: 180px; --r2: 255px; --r3: 330px; --r4: 405px; --pSize: 96px; --cSize: 224px; }
         .orbit-animated-item {
             position: absolute; top: 50%; left: 50%;
             animation: orbit-rotate var(--orbit-duration) linear infinite;
@@ -280,7 +280,7 @@
         .rounded-3xl { border-radius: 1.25rem !important; }
         .rounded-2xl { border-radius: 1rem !important; }
         .shadow-2xl, .shadow-xl { box-shadow: 0 12px 28px -10px rgba(15,23,42,.18) !important; }
-        .emoji-bg-container { display: none !important; }
+        .emoji-bg-container { opacity: .2; }
         .blob { animation: none !important; opacity: .35 !important; }
         .page-section.active { animation: fadeSoft .35s ease-out forwards; }
         @keyframes fadeSoft { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -300,13 +300,13 @@
         .rs-side > .off { color: #d5dde7; cursor: not-allowed; }
         @media (max-width: 640px) { .rs-side > * { font-size: 1rem; } .rs-side { gap: .6rem; } }
         @media (min-width: 1024px) {
-            #page-1 h1 { font-size: clamp(3.5rem, min(4.7vw, 8.4vh), 6.2rem) !important; white-space: nowrap; }
-            #home-position { font-size: clamp(1.8rem, min(2.3vw, 4vh), 3rem) !important; }
-            #home-eval-round { font-size: clamp(3.5rem, min(4.6vw, 8.2vh), 6rem) !important; white-space: nowrap; }
-            #home-name { font-size: clamp(2.8rem, min(3.5vw, 6.2vh), 4.5rem) !important; white-space: nowrap; }
-            #home-school { font-size: clamp(1.4rem, min(1.7vw, 3vh), 2.2rem) !important; }
+            #page-1 h1 { font-size: clamp(3.5rem, min(4.3vw, 7.7vh), 5.7rem) !important; white-space: nowrap; }
+            #home-position { font-size: clamp(1.8rem, min(2.1vw, 3.7vh), 2.75rem) !important; }
+            #home-eval-round { font-size: clamp(3.5rem, min(4.2vw, 7.5vh), 5.5rem) !important; white-space: nowrap; }
+            #home-name { font-size: clamp(2.8rem, min(3.2vw, 5.7vh), 4.1rem) !important; white-space: nowrap; }
+            #home-school { font-size: clamp(1.4rem, min(1.55vw, 2.75vh), 2rem) !important; }
             #page-1 .border-t.max-w-md { max-width: none; }
-            .rs-side > * { font-size: clamp(1.6rem, min(2vw, 3.6vh), 2.6rem); }
+            .rs-side > * { font-size: clamp(1.6rem, min(1.85vw, 3.3vh), 2.4rem); }
         }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
         @media (max-width: 640px) {
@@ -459,10 +459,11 @@
 
                 <div id="hero-col" class="w-full md:w-[50%] relative hidden md:flex items-center justify-center z-10 animate-on-load delay-200" style="height: calc(100vh - 2rem);">
                     <div id="hero-stage" class="hero-stage">
-                    <div class="circle-ring" style="width: calc(var(--cSize) + 50px); height: calc(var(--cSize) + 50px);"></div>
-                    <div class="circle-ring ring-path" style="width: calc(2 * var(--rIn)); height: calc(2 * var(--rIn));"></div>
-                    <div class="circle-ring ring-path" style="width: calc(2 * var(--rOut)); height: calc(2 * var(--rOut));"></div>
-                    <div class="circle-ring opacity-50" style="width: calc(2 * var(--rOut) + 150px); height: calc(2 * var(--rOut) + 150px);"></div>
+                    <div class="circle-ring ring-path" style="width: calc(2 * var(--r1)); height: calc(2 * var(--r1));"></div>
+                    <div class="circle-ring ring-path" style="width: calc(2 * var(--r2)); height: calc(2 * var(--r2));"></div>
+                    <div class="circle-ring ring-path" style="width: calc(2 * var(--r3)); height: calc(2 * var(--r3));"></div>
+                    <div class="circle-ring ring-path" style="width: calc(2 * var(--r4)); height: calc(2 * var(--r4));"></div>
+                    <div class="circle-ring opacity-50" style="width: calc(2 * var(--r4) + 200px); height: calc(2 * var(--r4) + 200px);"></div>
                     <div class="glow-effect"></div>
                     <div class="absolute top-1/2 left-1/2 floating-center rounded-full  overflow-hidden border-4 border-white shadow-2xl z-20 hover:scale-105 transition-transform duration-500 bg-white" style="width: var(--cSize, 224px); height: var(--cSize, 224px);">
                         <img id="main-profile-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23e2e8f0'/%3E%3Ccircle cx='50' cy='38' r='18' fill='%2394a3b8'/%3E%3Cpath d='M18 92c4-20 18-30 32-30s28 10 32 30z' fill='%2394a3b8'/%3E%3C/svg%3E" alt="Profile" class="w-full h-full object-cover">
@@ -2368,19 +2369,19 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
                     .sort((a,b) => (parseInt(a.replace('Orbit','')) || 0) - (parseInt(b.replace('Orbit','')) || 0));
                 
                 let totalOrbits = orbitKeys.length;
-                const nR = totalOrbits > 7 ? 2 : 1;
+                const nR = 4;
 
                 orbitKeys.forEach((key, index) => {
                     let rawUrl = db.settings[key];
                     let imgUrl = window.formatDriveLink(rawUrl);
                     const ri = index % nR;
                     let startAngle = (360 / Math.max(totalOrbits, 1)) * index; // ทุกรูปหมุนความเร็วเดียวกัน เว้นระยะเท่ากัน ไม่ชนกัน
-                    let duration = 90;
+                    let duration = 60;
                     
                     let itemDiv = document.createElement('div');
                     itemDiv.style.width = itemDiv.style.height = 'var(--pSize, 96px)';
                     itemDiv.className = 'orbit-animated-item bg-white rounded-full p-1 shadow-xl border border-white z-20 overflow-hidden';
-                    itemDiv.style.setProperty('--orbit-radius', (nR === 2 && ri === 0) ? 'var(--rIn)' : 'var(--rOut)');
+                    itemDiv.style.setProperty('--orbit-radius', `var(--r${ri + 1})`);
                     itemDiv.style.setProperty('--orbit-duration', `${duration}s`);
                     itemDiv.style.setProperty('--start-angle', `${startAngle}deg`);
                     itemDiv.innerHTML = `<img src="${imgUrl}" class="w-full h-full object-cover rounded-full pointer-events-none" onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23e2e8f0'/%3E%3Ccircle cx='50' cy='38' r='18' fill='%2394a3b8'/%3E%3Cpath d='M18 92c4-20 18-30 32-30s28 10 32 30z' fill='%2394a3b8'/%3E%3C/svg%3E&quot;">`;
@@ -3122,12 +3123,11 @@ addEventListener('resize', () => window.equalizeCompHeads());
 </script>
 <script>
 (function(){ function fit(){ const c = document.getElementById('hero-col'), st = document.getElementById('hero-stage'); if (!c || !st) return;
-  const H = c.clientHeight, W = c.clientWidth + 40;
-  const p = Math.round(Math.min(140, Math.max(90, H * .15))), cs = Math.round(Math.min(340, Math.max(220, H * .38)));
-  const rOut = Math.round(Math.min(H / 2 - p / 2 - 6, W / 2 - p / 2));
-  const rIn = Math.round(Math.max(cs / 2 + p / 2 + 18, rOut - p * .95));
+  const H = c.clientHeight, W = c.clientWidth;
+  const p = Math.round(Math.min(170, Math.max(90, H * .145))), cs = Math.round(Math.min(420, Math.max(220, H * .34)));
+  const r1 = cs / 2 + p / 2 + 14, r4 = Math.max(r1 + 3 * p * .8, Math.min(H * .56, W * .62));
   st.style.setProperty('--pSize', p + 'px'); st.style.setProperty('--cSize', cs + 'px');
-  st.style.setProperty('--rOut', rOut + 'px'); st.style.setProperty('--rIn', rIn + 'px'); }
+  [0, 1, 2, 3].forEach(i => st.style.setProperty(`--r${i + 1}`, Math.round(r1 + (r4 - r1) * i / 3) + 'px')); }
   addEventListener('resize', fit); document.addEventListener('DOMContentLoaded', fit); setTimeout(fit, 300); })();
 </script>
 </body>
