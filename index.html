@@ -557,7 +557,7 @@
         </div>
 
         <!-- Page 4: Categories -->
-        <div id="page-4" class="page-section p-4 md:p-8 max-w-5xl mx-auto mt-4 w-full flex-grow flex flex-col justify-center pt-20">
+        <div id="page-4" class="page-section p-4 md:p-8 max-w-7xl mx-auto mt-4 w-full flex-grow flex flex-col justify-center pt-20">
             <div class="text-center mb-12" data-aos="fade-down">
                 <h2 class="text-3xl md:text-4xl font-semibold text-slate-800 mb-2">องค์ประกอบการประเมิน</h2>
                 <p class="text-slate-600 text-xl">คลิกเพื่อดูรายละเอียดการประเมินในแต่ละด้าน</p>
@@ -1204,7 +1204,7 @@
             const l2 = document.getElementById('comp2-label'); if (l2) l2.textContent = 'องค์ประกอบที่ 3';
             const c2 = document.getElementById('comp2-card'), c3 = document.getElementById('comp3-card'); if (c2 && c3) c2.before(c3);
             const t2 = document.getElementById('sidebar-tab-evals_2'), t3 = document.getElementById('sidebar-tab-evals_3'); if (t2 && t3) t2.before(t3);
-            const g = document.getElementById('comp-grid'); if (g) { g.classList.replace('max-w-4xl','max-w-6xl'); g.classList.add('lg:grid-cols-3'); g.classList.replace('gap-8','gap-6'); } });
+            const g = document.getElementById('comp-grid'); if (g) { g.classList.replace('max-w-4xl','max-w-7xl'); g.classList.add('lg:grid-cols-3'); g.classList.replace('gap-8','gap-6'); } });
         if (ROUND !== '2') document.title = document.title.replace('ครูผู้ช่วย', `ครูผู้ช่วย ครั้งที่ ${ROUND}`);
         document.addEventListener('DOMContentLoaded', () => { const el = document.getElementById('home-eval-round'); if (el && ROUND !== '2') el.textContent = `ครั้งที่ ${ROUND}`; });
         // กำหนดการเชื่อมต่อกับ Supabase
@@ -1478,7 +1478,7 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
             const subtitleSize = document.getElementById('admin-subtitle-size').value;
             const fontWeight = document.getElementById('admin-font-weight').value;
 
-            document.querySelectorAll('#page-5, #page-6').forEach(section => {
+            document.querySelectorAll('#page-5, #page-6, #page-9').forEach(section => {
                 section.style.fontFamily = fontFam;
                 section.querySelectorAll('.dynamic-presentation-title').forEach((el, index) => {
                     if (index === 0 || index === 1) { el.style.fontSize = titleSize; } 
@@ -1535,7 +1535,7 @@ supabaseClient.auth.onAuthStateChange(async (event) => {
             if(document.getElementById('admin-subtitle-size')) document.getElementById('admin-subtitle-size').value = subSize;
             if(document.getElementById('admin-font-weight')) document.getElementById('admin-font-weight').value = fWeight;
 
-            document.querySelectorAll('#page-5, #page-6').forEach(section => {
+            document.querySelectorAll('#page-5, #page-6, #page-9').forEach(section => {
                 section.style.fontFamily = fFam;
                 section.querySelectorAll('.dynamic-presentation-title').forEach((el, index) => {
                     if (index === 0 || index === 1) { el.style.fontSize = tSize; }
