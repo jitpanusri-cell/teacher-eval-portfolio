@@ -298,11 +298,12 @@
         .rs-side > .off { color: #d5dde7; cursor: not-allowed; }
         @media (max-width: 640px) { .rs-side > * { font-size: 1rem; } .rs-side { gap: .6rem; } }
         @media (min-width: 1024px) {
-            #page-1 h1 { font-size: clamp(3.75rem, min(5.2vw, 9.2vh), 6.5rem) !important; }
-            #home-position { font-size: clamp(1.9rem, min(2.5vw, 4.4vh), 3.2rem) !important; }
-            #home-eval-round { font-size: clamp(3.75rem, min(5vw, 9vh), 6.5rem) !important; }
-            #home-name { font-size: clamp(3rem, min(3.8vw, 6.8vh), 4.8rem) !important; }
-            #home-school { font-size: clamp(1.5rem, min(1.8vw, 3.2vh), 2.3rem) !important; }
+            #page-1 h1 { font-size: clamp(3.5rem, min(4.7vw, 8.4vh), 6.2rem) !important; white-space: nowrap; }
+            #home-position { font-size: clamp(1.8rem, min(2.3vw, 4vh), 3rem) !important; }
+            #home-eval-round { font-size: clamp(3.5rem, min(4.6vw, 8.2vh), 6rem) !important; white-space: nowrap; }
+            #home-name { font-size: clamp(2.8rem, min(3.5vw, 6.2vh), 4.5rem) !important; white-space: nowrap; }
+            #home-school { font-size: clamp(1.4rem, min(1.7vw, 3vh), 2.2rem) !important; }
+            #page-1 .border-t.max-w-md { max-width: none; }
             .rs-side > * { font-size: clamp(1.6rem, min(2vw, 3.6vh), 2.6rem); }
         }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
@@ -3119,8 +3120,8 @@ addEventListener('resize', () => window.equalizeCompHeads());
 </script>
 <script>
 (function(){ function fit(){ const c = document.getElementById('hero-col'), st = document.getElementById('hero-stage'); if (!c || !st) return;
-  const H = c.clientHeight, W = c.clientWidth + 120;
-  const p = Math.round(Math.min(150, Math.max(90, H * .17))), cs = Math.round(Math.min(360, Math.max(220, H * .42)));
+  const H = c.clientHeight, W = c.clientWidth + 40;
+  const p = Math.round(Math.min(140, Math.max(90, H * .15))), cs = Math.round(Math.min(340, Math.max(220, H * .38)));
   const rOut = Math.round(Math.min(H / 2 - p / 2 - 6, W / 2 - p / 2));
   const rIn = Math.round(Math.max(cs / 2 + p / 2 + 18, rOut - p * .95));
   st.style.setProperty('--pSize', p + 'px'); st.style.setProperty('--cSize', cs + 'px');
